@@ -51,6 +51,15 @@
             pointer-events: none;
             user-select: none;
         }
+        body.maintenance-locked:not(.admin-bypass) .site-wrapper,
+        body.maintenance-locked:not(.admin-bypass) .nav-links,
+        body.maintenance-locked:not(.admin-bypass) .back-to-top,
+        body.maintenance-locked:not(.admin-bypass) .ai-launcher,
+        body.maintenance-locked:not(.admin-bypass) .ai-sidebar {
+            filter: blur(6px);
+            pointer-events: none;
+            user-select: none;
+        }
         .text-fx-grad {
             background: linear-gradient(90deg, #008053, #20b47c, #d9232e, #008053);
             background-size: 250% auto;
@@ -84,6 +93,30 @@
             border-radius: 6px; padding: 3px 9px; cursor: pointer; font-weight: 700;
         }
 
+        .maint-countdown-banner {
+            display: none; position: fixed; top: 58px; left: 0; right: 0; z-index: 945;
+            background: #b91c1c; color: #fff; padding: 9px 18px;
+            font-size: 0.9em; font-weight: 800;
+            align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .maint-countdown-banner.open { display: flex; }
+        body.has-broadcast .maint-countdown-banner.open { top: 96px; }
+
+        .maintenance-overlay {
+            display: none; position: fixed; inset: 0; z-index: 9995;
+            background: rgba(14, 19, 17, 0.94); color: #fff;
+            align-items: center; justify-content: center; padding: 24px;
+        }
+        .maintenance-overlay.open { display: flex; }
+        body.admin-bypass .maintenance-overlay { display: none !important; }
+        .maintenance-card {
+            width: 100%; max-width: 520px; background: var(--bg-card); color: var(--text-main);
+            border-radius: 14px; padding: 28px; border-top: 5px solid #d9232e;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        }
+        .maintenance-card h2 { margin: 0 0 10px 0; color: var(--text-dark); }
+
         .top-navbar {
             position: fixed; top: 0; left: 0; right: 0; z-index: 950;
             display: flex; align-items: center; justify-content: space-between;
@@ -91,6 +124,12 @@
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border-color);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+        body.maintenance-locked:not(.admin-bypass) .top-navbar,
+        body.maintenance-locked .modal-backdrop {
+            z-index: 10000 !important;
+            pointer-events: auto !important;
+            filter: none !important;
         }
         body.ai-open .top-navbar { right: 50vw; }
         @media (max-width: 768px) { body.ai-open .top-navbar { display: none; } }
@@ -186,6 +225,7 @@
         }
         .auth-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
         .auth-btn-primary { background: #008053; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+        .auth-btn-danger { background: #d9232e; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
         .auth-btn-secondary { background: var(--bg-soft); color: var(--text-dark); border: 1px solid var(--border-color); border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
         .auth-btn-ghost { background: transparent; color: var(--text-muted); border: none; padding: 6px; font-size: 0.88em; cursor: pointer; text-decoration: underline; }
         .auth-msg { font-size: 0.85em; color: #d9232e; min-height: 18px; margin-top: 6px; font-weight: 600; }
@@ -289,6 +329,8 @@
 
         .site-wrapper { width: 100%; min-height: 100vh; padding-top: 58px; transition: width 0.3s ease; }
         body.has-broadcast .site-wrapper { padding-top: 96px; }
+        body.has-countdown .site-wrapper { padding-top: 96px; }
+        body.has-broadcast.has-countdown .site-wrapper { padding-top: 134px; }
         body.ai-open .site-wrapper { width: 50vw; }
         @media (max-width: 768px) { body.ai-open .site-wrapper { width: 0; overflow: hidden; } }
         header {
@@ -534,6 +576,21 @@
         <button type="button" class="broadcast-close" onclick="dismissBroadcast()">✕</button>
     </div>
 
+    <!-- Bandeau supérieur signalant le compte à rebours ou le mode maintenance -->
+    <div class="maint-countdown-banner" id="maintCountdownBanner">
+        <span id="maintCountdownText"></span>
+    </div>
+
+    <!-- Écran bloquant lorsque la maintenance est active (visiteurs uniquement) -->
+    <div class="maintenance-overlay" id="maintenanceOverlay" role="dialog" aria-modal="true" aria-labelledby="maintOverlayTitle">
+        <div class="maintenance-card">
+            <h2 id="maintOverlayTitle">🛠️ Site en maintenance</h2>
+            <p id="maintOverlayDesc" style="margin:0 0 14px 0;color:var(--text-muted);">
+                Le site est actuellement en cours de modification et de mise à jour. Les connexions des visiteurs sont temporairement suspendues.
+            </p>
+        </div>
+    </div>
+
     <nav class="top-navbar" aria-label="Navigation principale">
         <div class="nav-controls-left">
             <button type="button" class="lang-circle-btn flag-en on-light" id="topBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
@@ -554,12 +611,32 @@
             <div class="account-menu" id="accountMenu">
                 <div class="account-menu-name" id="accountMenuName"></div>
                 <div class="admin-badge" id="menuAdminBadge" style="display:none;">ADMIN · COCOLAFRITAS</div>
+                <button type="button" class="menu-item-btn" id="openMaintBtn" style="display:none;" onclick="openMaintenanceModal()">🛠️ Maintenance</button>
                 <button type="button" class="menu-item-btn" id="openFavsBtn" onclick="openFavoritesModal()">⭐ Favoris</button>
                 <button type="button" class="menu-item-btn" id="openHelpBtn" onclick="openHelpModal()">💬 Centre d'aide</button>
                 <button type="button" class="logout-btn" id="logoutBtn" onclick="logoutAccount()">Déconnexion</button>
             </div>
         </div>
     </nav>
+
+    <!-- Modale Maintenance (réservée à cocolafritas) -->
+    <div class="modal-backdrop" id="maintenanceModal" role="dialog" aria-modal="true" aria-labelledby="maintModalTitle">
+        <div class="modal-card">
+            <h3 id="maintModalTitle">🛠️ Gestion de la maintenance</h3>
+            <p style="margin:0 0 10px 0;font-size:0.88em;color:var(--text-muted);">
+                Choisis une durée (en secondes) avant l'activation automatique. Le bandeau supérieur reste affiché sans pouvoir être fermé pendant le compte à rebours.
+            </p>
+            <label for="maintSecondsInput" style="font-size:0.85em;font-weight:700;">Durée du compte à rebours (secondes) :</label>
+            <input type="number" id="maintSecondsInput" class="auth-field" min="1" max="86400" value="30">
+            <div id="maintStatusSummary" style="font-size:0.86em;font-weight:600;margin:8px 0;color:var(--text-dark);"></div>
+            <div class="auth-actions">
+                <button type="button" class="auth-btn-primary" onclick="startMaintenanceCountdown()">Lancer le compte à rebours</button>
+                <button type="button" class="auth-btn-danger" onclick="enableMaintenanceNow()">Activer la maintenance immédiatement</button>
+                <button type="button" class="auth-btn-secondary" onclick="disableMaintenanceNow()">Désactiver la maintenance / Annuler le décompte</button>
+                <button type="button" class="auth-btn-ghost" onclick="closeMaintenanceModal()">Fermer cette fenêtre</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Modale Connexion / Inscription / Réinitialisation -->
     <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
@@ -872,6 +949,7 @@
         const STORAGE_SESSION_KEY = "portugal_active_user_v3";
         const STORAGE_HELP_KEY = "portugal_help_msgs_v1";
         const STORAGE_BROADCAST_KEY = "portugal_broadcast_v1";
+        const STORAGE_MAINT_KEY = "portugal_maintenance_state_v1";
 
         const conversationHistory = [];
         let lastSentTime = 0, currentLang = "fr", firewallDone = false;
@@ -880,6 +958,8 @@
         let registeredAccounts = [];
         let activeUser = null;
         let helpMessages = [];
+        let maintState = { active: false, endAt: 0 };
+        let maintTimerId = null;
 
         const PORTUGAL_CITIES = [
             { name: "Lisbonne", query: "Lisboa, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Capitale vibrante sur sept collines, réputée pour le tramway 28, l'Alfama, le Fado et ses miradouros.", descEn: "Vibrant capital across seven hills, known for Tram 28, Alfama, Fado and scenic miradouros." },
@@ -994,7 +1074,7 @@
             fr: {
                 pageTitle: "Découvrez le Portugal - Voyage & Évasion",
                 navDest: "Destinations", navMap: "Carte", navSim: "Itinéraires", navFood: "Gastronomie", navAirline: "Vols", navReview: "Avis",
-                authOpenBtn: "Connexion", openFavsBtn: "⭐ Favoris", openHelpBtn: "💬 Centre d'aide", logoutBtn: "Déconnexion",
+                authOpenBtn: "Connexion", openMaintBtn: "🛠️ Maintenance", openFavsBtn: "⭐ Favoris", openHelpBtn: "💬 Centre d'aide", logoutBtn: "Déconnexion",
                 authModalTitle: "Connexion", authLoginSub: "Entre ton nom d'utilisateur (3 caractères min.) et ton mot de passe.",
                 loginUsernamePlaceholder: "Nom d'utilisateur", loginPasswordPlaceholder: "Mot de passe", loginSubmitBtn: "Se connecter",
                 switchToResetBtn: "Réinitialiser le mot de passe",
@@ -1031,6 +1111,7 @@
                 errUsernameTaken: "Ce nom d'utilisateur est déjà pris.",
                 errUserNotFound: "Nom d'utilisateur introuvable.",
                 errInvalidLogin: "Nom d'utilisateur ou mot de passe incorrect.",
+                errMaintBlocked: "Connexion bloquée : le site est en maintenance.",
                 createdMustLogin: "Compte créé ! Connecte-toi maintenant avec ton identifiant et ton mot de passe.",
                 passwordResetOk: "Mot de passe mis à jour ! Tu peux maintenant te connecter.",
                 firewallTitle: "Vérification de sécurité en cours",
@@ -1078,7 +1159,7 @@
             en: {
                 pageTitle: "Site touristique pour le Portugal - Travel & Escape",
                 navDest: "Destinations", navMap: "Map", navSim: "Itineraries", navFood: "Food", navAirline: "Flights", navReview: "Reviews",
-                authOpenBtn: "Log in", openFavsBtn: "⭐ Favorites", openHelpBtn: "💬 Help Center", logoutBtn: "Log out",
+                authOpenBtn: "Log in", openMaintBtn: "🛠️ Maintenance", openFavsBtn: "⭐ Favorites", openHelpBtn: "💬 Help Center", logoutBtn: "Log out",
                 authModalTitle: "Log in", authLoginSub: "Enter your username (3+ chars) and password.",
                 loginUsernamePlaceholder: "Username", loginPasswordPlaceholder: "Password", loginSubmitBtn: "Log in",
                 switchToResetBtn: "Reset password",
@@ -1115,6 +1196,7 @@
                 errUsernameTaken: "That username is already taken.",
                 errUserNotFound: "Username not found.",
                 errInvalidLogin: "Invalid username or password.",
+                errMaintBlocked: "Login blocked: the site is currently in maintenance.",
                 createdMustLogin: "Account created! Now log in with your username and password.",
                 passwordResetOk: "Password updated! You can now log in.",
                 firewallTitle: "Security check in progress",
@@ -1164,6 +1246,113 @@
         function t(key) { return UI_TEXT[currentLang][key] || UI_TEXT.fr[key] || ""; }
         function isAdminUser(user) { return Boolean(user && user.username && user.username.toLowerCase() === ADMIN_USERNAME.toLowerCase()); }
 
+        function saveMaintenanceState() {
+            try { localStorage.setItem(STORAGE_MAINT_KEY, JSON.stringify(maintState)); } catch (_) {}
+        }
+
+        function loadMaintenanceState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_MAINT_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    maintState = {
+                        active: Boolean(parsed.active),
+                        endAt: Number(parsed.endAt) || 0
+                    };
+                }
+            } catch (_) { maintState = { active: false, endAt: 0 }; }
+        }
+
+        function syncMaintenanceUI() {
+            const now = Date.now();
+            let remainingSec = 0;
+            if (!maintState.active && maintState.endAt > 0) {
+                remainingSec = Math.ceil((maintState.endAt - now) / 1000);
+                if (remainingSec <= 0) {
+                    maintState.active = true;
+                    maintState.endAt = 0;
+                    remainingSec = 0;
+                    saveMaintenanceState();
+                }
+            }
+
+            const isAdmin = isAdminUser(activeUser);
+            document.body.classList.toggle("admin-bypass", isAdmin);
+
+            const bannerEl = document.getElementById("maintCountdownBanner");
+            const bannerTextEl = document.getElementById("maintCountdownText");
+            if (!maintState.active && remainingSec > 0) {
+                bannerTextEl.textContent = `⏳ Maintenance dans ${remainingSec} s — Le site sera verrouillé pour les visiteurs à la fin du compte à rebours.`;
+                bannerEl.classList.add("open");
+                document.body.classList.add("has-countdown");
+            } else if (maintState.active && isAdmin) {
+                bannerTextEl.textContent = "🛠️ Vous êtes en mode maintenance (accès complet actif pour @cocolafritas).";
+                bannerEl.classList.add("open");
+                document.body.classList.add("has-countdown");
+            } else {
+                bannerEl.classList.remove("open");
+                document.body.classList.remove("has-countdown");
+            }
+
+            const overlayEl = document.getElementById("maintenanceOverlay");
+            if (maintState.active && !isAdmin) {
+                overlayEl.classList.add("open");
+                document.body.classList.add("maintenance-locked");
+            } else {
+                overlayEl.classList.remove("open");
+                document.body.classList.remove("maintenance-locked");
+            }
+
+            const statusSum = document.getElementById("maintStatusSummary");
+            if (statusSum) {
+                if (maintState.active) statusSum.textContent = "État actuel : MAINTENANCE ACTIVE (bandeau uniquement pour toi, site bloqué pour les visiteurs).";
+                else if (remainingSec > 0) statusSum.textContent = `État actuel : Compte à rebours en cours (${remainingSec} s restantes).`;
+                else statusSum.textContent = "État actuel : Site ouvert normalement.";
+            }
+        }
+
+        function startMaintenanceTimer() {
+            if (maintTimerId) clearInterval(maintTimerId);
+            syncMaintenanceUI();
+            maintTimerId = setInterval(syncMaintenanceUI, 500);
+        }
+
+        function openMaintenanceModal() {
+            document.getElementById("accountMenu")?.classList.remove("open");
+            if (!isAdminUser(activeUser)) return;
+            syncMaintenanceUI();
+            document.getElementById("maintenanceModal").classList.add("open");
+        }
+
+        function closeMaintenanceModal() {
+            document.getElementById("maintenanceModal").classList.remove("open");
+        }
+
+        function startMaintenanceCountdown() {
+            if (!isAdminUser(activeUser)) return;
+            const sec = parseInt(document.getElementById("maintSecondsInput").value, 10);
+            if (!sec || sec < 1) return;
+            maintState = { active: false, endAt: Date.now() + sec * 1000 };
+            saveMaintenanceState();
+            syncMaintenanceUI();
+        }
+
+        function enableMaintenanceNow() {
+            if (!isAdminUser(activeUser)) return;
+            maintState = { active: true, endAt: 0 };
+            saveMaintenanceState();
+            closeMaintenanceModal();
+            syncMaintenanceUI();
+        }
+
+        function disableMaintenanceNow() {
+            if (!isAdminUser(activeUser)) return;
+            maintState = { active: false, endAt: 0 };
+            saveMaintenanceState();
+            closeMaintenanceModal();
+            syncMaintenanceUI();
+        }
+
         async function hashPassword(plain) {
             const data = new TextEncoder().encode(plain);
             const buf = await crypto.subtle.digest("SHA-256", data);
@@ -1212,6 +1401,7 @@
                 banner.classList.remove("open");
                 document.body.classList.remove("has-broadcast");
             }
+            syncMaintenanceUI();
         }
 
         function publishBroadcast() {
@@ -1232,6 +1422,7 @@
         function dismissBroadcast() {
             document.getElementById("broadcastBanner").classList.remove("open");
             document.body.classList.remove("has-broadcast");
+            syncMaintenanceUI();
         }
 
         function ensureUserFavs(user) {
@@ -1244,6 +1435,7 @@
             const avatarBtn = document.getElementById("avatarCircleBtn");
             const menuName = document.getElementById("accountMenuName");
             const badge = document.getElementById("menuAdminBadge");
+            const maintBtn = document.getElementById("openMaintBtn");
             if (!openBtn || !avatarBtn) return;
 
             if (activeUser) {
@@ -1254,13 +1446,17 @@
                 avatarBtn.style.display = "inline-flex";
                 openBtn.style.display = "none";
                 if (menuName) menuName.textContent = `${activeUser.firstName} ${activeUser.lastName} (@${activeUser.username})`;
-                if (badge) badge.style.display = isAdminUser(activeUser) ? "inline-block" : "none";
+                const admin = isAdminUser(activeUser);
+                if (badge) badge.style.display = admin ? "inline-block" : "none";
+                if (maintBtn) maintBtn.style.display = admin ? "block" : "none";
             } else {
                 avatarBtn.style.display = "none";
                 openBtn.style.display = "inline-block";
+                if (maintBtn) maintBtn.style.display = "none";
                 document.getElementById("accountMenu")?.classList.remove("open");
             }
             updateCityFavButton();
+            syncMaintenanceUI();
         }
 
         function updateCityFavButton() {
@@ -1450,6 +1646,10 @@
         }
 
         async function registerAccount() {
+            if (maintState.active) {
+                document.getElementById("authMsgRegister").textContent = t("errMaintBlocked");
+                return;
+            }
             const firstName = document.getElementById("regFirstNameInput").value.trim();
             const lastName = document.getElementById("regLastNameInput").value.trim();
             const username = document.getElementById("regUsernameInput").value.trim();
@@ -1485,6 +1685,10 @@
             const password = document.getElementById("loginPasswordInput").value;
             const msgEl = document.getElementById("authMsgLogin");
             if (!username || !password) { msgEl.textContent = t("errFillFields"); return; }
+            if (maintState.active && username.toLowerCase() !== ADMIN_USERNAME.toLowerCase()) {
+                msgEl.textContent = t("errMaintBlocked");
+                return;
+            }
             const pwHash = await hashPassword(password);
             const found = registeredAccounts.find(
                 u => u.username.toLowerCase() === username.toLowerCase() && u.pwHash === pwHash
@@ -1627,7 +1831,7 @@
             document.title = t("pageTitle");
             syncLangButtons();
             [
-                "navDest","navMap","navSim","navFood","navAirline","navReview","authOpenBtn","openFavsBtn","openHelpBtn","logoutBtn",
+                "navDest","navMap","navSim","navFood","navAirline","navReview","authOpenBtn","openMaintBtn","openFavsBtn","openHelpBtn","logoutBtn",
                 "authModalTitle","authLoginSub","loginSubmitBtn","switchToResetBtn","switchToRegisterBtn","browseWithoutLoginBtn",
                 "resetTitle","resetSub","resetRuleHint","resetSubmitBtn","backFromResetBtn",
                 "registerTitle","registerSub","userRuleHint","passRuleHint","regCookiesLabel","regCharterPrefix","openCharterBtn",
@@ -1684,7 +1888,8 @@
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
-                if (document.getElementById("charterModal")?.classList.contains("open")) closeCharterModal();
+                if (document.getElementById("maintenanceModal")?.classList.contains("open")) closeMaintenanceModal();
+                else if (document.getElementById("charterModal")?.classList.contains("open")) closeCharterModal();
                 else if (document.getElementById("favsModal")?.classList.contains("open")) closeFavoritesModal();
                 else if (document.getElementById("helpModal")?.classList.contains("open")) closeHelpModal();
                 else if (document.getElementById("authModal")?.classList.contains("open")) closeAuthModal();
@@ -1694,7 +1899,9 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             loadAccountsLocal();
+            loadMaintenanceState();
             applyBroadcastBanner();
+            startMaintenanceTimer();
             try { if (localStorage.getItem("portugal_theme") === "dark") applyTheme(true); } catch (_) {}
             populateRegionFilter(false);
             applyLanguageToPage();
