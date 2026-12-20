@@ -576,12 +576,10 @@
         <button type="button" class="broadcast-close" onclick="dismissBroadcast()">✕</button>
     </div>
 
-    <!-- Bandeau supérieur signalant le compte à rebours ou le mode maintenance -->
     <div class="maint-countdown-banner" id="maintCountdownBanner">
         <span id="maintCountdownText"></span>
     </div>
 
-    <!-- Écran bloquant lorsque la maintenance est active (visiteurs uniquement) -->
     <div class="maintenance-overlay" id="maintenanceOverlay" role="dialog" aria-modal="true" aria-labelledby="maintOverlayTitle">
         <div class="maintenance-card">
             <h2 id="maintOverlayTitle">🛠️ Site en maintenance</h2>
@@ -619,7 +617,6 @@
         </div>
     </nav>
 
-    <!-- Modale Maintenance (réservée à cocolafritas) -->
     <div class="modal-backdrop" id="maintenanceModal" role="dialog" aria-modal="true" aria-labelledby="maintModalTitle">
         <div class="modal-card">
             <h3 id="maintModalTitle">🛠️ Gestion de la maintenance</h3>
@@ -638,7 +635,6 @@
         </div>
     </div>
 
-    <!-- Modale Connexion / Inscription / Réinitialisation -->
     <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
         <div class="modal-card">
             <div id="authLoginView">
@@ -695,7 +691,6 @@
         </div>
     </div>
 
-    <!-- Modale Charte d'utilisation -->
     <div class="modal-backdrop" id="charterModal" role="dialog" aria-modal="true" aria-labelledby="charterTitle">
         <div class="modal-card">
             <h3 id="charterTitle">📜 Charte d'utilisation</h3>
@@ -706,7 +701,6 @@
         </div>
     </div>
 
-    <!-- Modale Favoris -->
     <div class="modal-backdrop" id="favsModal" role="dialog" aria-modal="true" aria-labelledby="favsTitle">
         <div class="modal-card">
             <h3 id="favsTitle">⭐ Mes favoris</h3>
@@ -717,7 +711,6 @@
         </div>
     </div>
 
-    <!-- Modale Centre d'aide & Privilèges Admin -->
     <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="modal-card">
             <h3 id="helpTitle">💬 Centre d'aide</h3>
@@ -746,7 +739,6 @@
         </div>
     </div>
 
-    <!-- Bandeau Cookies obligatoire en bas à gauche -->
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
         <h4 id="cookieTitle">🍪 Gestion des cookies</h4>
         <p id="cookieDesc">Choisis tes préférences pour continuer la visite du site. Ce choix t'est demandé à chaque actualisation.</p>
@@ -756,7 +748,6 @@
         </div>
     </div>
 
-    <!-- Vérificateur anti-bot -->
     <div class="firewall-overlay" id="firewallOverlay" role="dialog" aria-modal="true" aria-labelledby="firewallTitle">
         <div class="firewall-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -950,6 +941,7 @@
         const STORAGE_HELP_KEY = "portugal_help_msgs_v1";
         const STORAGE_BROADCAST_KEY = "portugal_broadcast_v1";
         const STORAGE_MAINT_KEY = "portugal_maintenance_state_v1";
+        const MAINT_CHANNEL_NAME = "portugal_maint_sync_channel";
 
         const conversationHistory = [];
         let lastSentTime = 0, currentLang = "fr", firewallDone = false;
@@ -960,6 +952,22 @@
         let helpMessages = [];
         let maintState = { active: false, endAt: 0 };
         let maintTimerId = null;
+        let maintChannel = null;
+
+        try {
+            if ("BroadcastChannel" in window) {
+                maintChannel = new BroadcastChannel(MAINT_CHANNEL_NAME);
+                maintChannel.onmessage = (event) => {
+                    if (event.data && event.data.type === "MAINT_UPDATE" && event.data.state) {
+                        maintState = {
+                            active: Boolean(event.data.state.active),
+                            endAt: Number(event.data.state.endAt) || 0
+                        };
+                        syncMaintenanceUI();
+                    }
+                };
+            }
+        } catch (_) {}
 
         const PORTUGAL_CITIES = [
             { name: "Lisbonne", query: "Lisboa, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Capitale vibrante sur sept collines, réputée pour le tramway 28, l'Alfama, le Fado et ses miradouros.", descEn: "Vibrant capital across seven hills, known for Tram 28, Alfama, Fado and scenic miradouros." },
@@ -1248,6 +1256,9 @@
 
         function saveMaintenanceState() {
             try { localStorage.setItem(STORAGE_MAINT_KEY, JSON.stringify(maintState)); } catch (_) {}
+            try {
+                if (maintChannel) maintChannel.postMessage({ type: "MAINT_UPDATE", state: maintState });
+            } catch (_) {}
         }
 
         function loadMaintenanceState() {
@@ -1313,9 +1324,30 @@
 
         function startMaintenanceTimer() {
             if (maintTimerId) clearInterval(maintTimerId);
+            loadMaintenanceState();
             syncMaintenanceUI();
-            maintTimerId = setInterval(syncMaintenanceUI, 500);
+            maintTimerId = setInterval(() => {
+                loadMaintenanceState();
+                syncMaintenanceUI();
+            }, 300);
         }
+
+        window.addEventListener("storage", (event) => {
+            if (!event.key || event.key === STORAGE_MAINT_KEY) {
+                loadMaintenanceState();
+                syncMaintenanceUI();
+            } else if (event.key === STORAGE_BROADCAST_KEY) {
+                applyBroadcastBanner();
+            } else if (event.key === STORAGE_ACCOUNTS_KEY || event.key === STORAGE_SESSION_KEY) {
+                loadAccountsLocal();
+                updateAccountUI();
+            } else if (event.key === STORAGE_HELP_KEY) {
+                loadAccountsLocal();
+                if (document.getElementById("helpModal")?.classList.contains("open")) {
+                    renderHelpAndAdmin();
+                }
+            }
+        });
 
         function openMaintenanceModal() {
             document.getElementById("accountMenu")?.classList.remove("open");
