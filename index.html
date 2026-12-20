@@ -3,856 +3,511 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Découvrez le Portugal - Voyage & Évasion</title>
+    <title>Découvrez le Portugal - Voyage &amp; Évasion</title>
     <style>
         :root {
-            --bg-body: #f9f9f9;
-            --bg-card: #ffffff;
-            --bg-soft: #f6faf8;
-            --bg-review: #eef7f3;
-            --bg-chat: #f4f7f6;
-            --bg-nav: rgba(255, 255, 255, 0.94);
-            --text-main: #333333;
-            --text-dark: #1b2420;
+            --bg-page: linear-gradient(135deg, #006600 0%, #008053 45%, #c8102e 100%);
+            --bg-container: #ffffff;
+            --bg-card: #f8f9fa;
+            --bg-soft: #f4f7f6;
+            --text-main: #222222;
             --text-muted: #555555;
-            --border-color: #dce6e1;
-            --accent: #008053;
-            --accent-hover: #d9232e;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --accent-green: #006600;
+            --accent-red: #c8102e;
+            --accent-gold: #ffd700;
+            --border-color: #e9ecef;
         }
         body.dark-mode {
-            --bg-body: #111614;
-            --bg-card: #1a221f;
-            --bg-soft: #212c27;
-            --bg-review: #162821;
-            --bg-chat: #131a17;
-            --bg-nav: rgba(26, 34, 31, 0.94);
-            --text-main: #e6ece9;
-            --text-dark: #f4f7f6;
-            --text-muted: #b0beb8;
-            --border-color: #2f3e38;
-            --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            --bg-page: linear-gradient(135deg, #071a12 0%, #0c271d 48%, #2a0912 100%);
+            --bg-container: #12171a;
+            --bg-card: #1a2227;
+            --bg-soft: #171e23;
+            --text-main: #eef3f6;
+            --text-muted: #b0bec5;
+            --accent-green: #2ecc71;
+            --accent-red: #ff4d6d;
+            --accent-gold: #ffe066;
+            --border-color: #27323a;
         }
-        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0; padding: 0;
-            background-color: var(--bg-body);
+            background: var(--bg-page);
             color: var(--text-main);
             line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.35s ease, color 0.35s ease, padding-right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        body.cookie-locked .site-wrapper,
-        body.cookie-locked .nav-controls-left,
-        body.cookie-locked .nav-links,
-        body.cookie-locked .back-to-top,
-        body.cookie-locked .ai-launcher,
-        body.cookie-locked .ai-sidebar {
-            filter: blur(5px);
-            pointer-events: none;
-            user-select: none;
-        }
-        body.maintenance-locked:not(.admin-bypass) .site-wrapper,
-        body.maintenance-locked:not(.admin-bypass) .nav-links,
-        body.maintenance-locked:not(.admin-bypass) .back-to-top,
+        body.has-broadcast { padding-top: 66px; }
+        body.has-countdown { padding-top: 108px; }
+        body.has-broadcast.has-countdown { padding-top: 112px; }
+        body.cookie-locked, body.maintenance-locked:not(.admin-bypass) { overflow: hidden; }
+        body.maintenance-locked:not(.admin-bypass) .container,
         body.maintenance-locked:not(.admin-bypass) .ai-launcher,
-        body.maintenance-locked:not(.admin-bypass) .ai-sidebar {
-            filter: blur(6px);
-            pointer-events: none;
-            user-select: none;
-        }
-        .text-fx-grad {
-            background: linear-gradient(90deg, #008053, #20b47c, #d9232e, #008053);
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: textShift 6s linear infinite;
-        }
-        header h1.text-fx-grad {
-            background: linear-gradient(90deg, #ffffff, #a7f3d0, #ffd6d9, #ffffff);
-            background-size: 250% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .text-fx-glow { text-shadow: 0 0 14px rgba(0, 128, 83, 0.25); }
-        @keyframes textShift {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 250% 50%; }
-        }
+        body.maintenance-locked:not(.admin-bypass) .ai-sidebar,
+        body.maintenance-locked:not(.admin-bypass) .back-to-top { display: none !important; }
+        body.ai-open { padding-right: 430px; }
 
         .broadcast-banner {
-            display: none; position: fixed; top: 58px; left: 0; right: 0; z-index: 940;
-            background: #d9232e; color: #fff; padding: 8px 18px;
-            font-size: 0.88em; font-weight: 700;
-            align-items: center; justify-content: space-between; gap: 12px;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 2500;
+            background: linear-gradient(90deg, #b50d28, #d97706); color: #fff;
+            padding: 10px 18px; font-size: 0.9em; font-weight: 600;
+            display: none; align-items: center; justify-content: space-between; gap: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.22);
         }
         .broadcast-banner.open { display: flex; }
-        .broadcast-close {
-            background: rgba(255,255,255,0.22); color: #fff; border: none;
-            border-radius: 6px; padding: 3px 9px; cursor: pointer; font-weight: 700;
-        }
+        .broadcast-close { background: rgba(255,255,255,0.22); border: none; color: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 700; }
 
         .maint-countdown-banner {
-            display: none; position: fixed; top: 58px; left: 0; right: 0; z-index: 945;
-            background: #b91c1c; color: #fff; padding: 9px 18px;
-            font-size: 0.9em; font-weight: 800;
-            align-items: center; justify-content: center; gap: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 2490;
+            background: linear-gradient(90deg, #92400e, #b45309); color: #fef3c7;
+            padding: 9px 18px; font-size: 0.88em; font-weight: 700;
+            display: none; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
+        body.has-broadcast .maint-countdown-banner { top: 42px; }
         .maint-countdown-banner.open { display: flex; }
-        body.has-broadcast .maint-countdown-banner.open { top: 96px; }
 
         .maintenance-overlay {
-            display: none; position: fixed; inset: 0; z-index: 9995;
-            background: rgba(14, 19, 17, 0.94); color: #fff;
-            align-items: center; justify-content: center; padding: 24px;
+            position: fixed; inset: 0; z-index: 9998;
+            background: linear-gradient(135deg, #0b1612 0%, #132820 55%, #280a12 100%);
+            color: #fff; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center;
         }
         .maintenance-overlay.open { display: flex; }
-        body.admin-bypass .maintenance-overlay { display: none !important; }
-        .maintenance-card {
-            width: 100%; max-width: 520px; background: var(--bg-card); color: var(--text-main);
-            border-radius: 14px; padding: 28px; border-top: 5px solid #d9232e;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-        }
-        .maintenance-card h2 { margin: 0 0 10px 0; color: var(--text-dark); }
+        .maintenance-card { max-width: 500px; width: 100%; background: rgba(18, 25, 29, 0.94); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 30px 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+        .maintenance-card h1 { font-size: 1.65em; margin-bottom: 10px; }
+        .maintenance-card p { color: #d1fae5; font-size: 0.95em; }
 
-        .top-navbar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 950;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; padding: 10px 20px;
-            background: var(--bg-nav);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-        }
-        body.maintenance-locked:not(.admin-bypass) .top-navbar,
-        body.maintenance-locked .modal-backdrop {
-            z-index: 10000 !important;
-            pointer-events: auto !important;
-            filter: none !important;
-        }
-        body.ai-open .top-navbar { right: 50vw; }
-        @media (max-width: 768px) { body.ai-open .top-navbar { display: none; } }
-        .nav-controls-left { display: inline-flex; align-items: center; gap: 8px; }
-        .nav-right-group { display: inline-flex; align-items: center; gap: 10px; position: relative; z-index: 960; }
-        .nav-links { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .nav-links a {
-            text-decoration: none; color: var(--text-dark);
-            font-weight: 600; font-size: 0.9em;
-            padding: 6px 12px; border-radius: 999px;
-        }
-        .nav-links a:hover { background-color: var(--accent); color: #fff; }
-        @media (max-width: 680px) { .nav-links { display: none; } }
-        .theme-toggle-btn {
-            width: 38px; height: 38px; border-radius: 50%;
-            border: 1.5px solid var(--border-color);
-            background: var(--bg-card); color: var(--text-dark);
-            font-size: 1.05em; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center;
-        }
-        .theme-toggle-btn.on-dark {
-            background: rgba(255, 255, 255, 0.18);
-            border-color: rgba(255, 255, 255, 0.45);
-            color: #fff;
-        }
+        .container { max-width: 960px; margin: 0 auto; background: var(--bg-container); border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); overflow: hidden; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 24px; background: var(--bg-soft); border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
+        .top-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .top-nav a { text-decoration: none; color: var(--text-muted); font-size: 0.84em; font-weight: 600; padding: 6px 10px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
+        .top-nav a:hover { background: rgba(0, 128, 83, 0.12); color: var(--accent-green); }
+        .top-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; position: relative; }
 
-        .auth-open-btn {
-            background: var(--accent); color: #fff; border: none;
-            border-radius: 999px; padding: 8px 14px; font-weight: 700;
-            font-size: 0.85em; cursor: pointer;
-        }
-        .auth-open-btn:hover { background: var(--accent-hover); }
-        .avatar-circle-btn {
-            width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, #008053, #d9232e);
-            color: #fff; border: 2px solid var(--bg-card);
-            font-weight: 800; font-size: 0.88em; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-        .account-menu {
-            display: none; position: absolute; top: 46px; right: 0;
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 10px 12px; min-width: 215px;
-            box-shadow: var(--shadow); z-index: 1200;
-        }
+        .auth-open-btn { background: var(--accent-green); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-size: 0.82em; font-weight: 700; cursor: pointer; }
+        .avatar-circle-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent-green); background: linear-gradient(135deg, #008053, #c8102e); color: #fff; font-weight: 800; font-size: 0.82em; cursor: pointer; display: none; align-items: center; justify-content: center; }
+
+        .account-menu { position: absolute; top: 44px; right: 0; width: 230px; background: var(--bg-container); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,0.22); padding: 10px; display: none; z-index: 1600; }
         .account-menu.open { display: block; }
-        .account-menu-name { font-weight: 700; font-size: 0.86em; color: var(--text-dark); margin-bottom: 6px; }
-        .admin-badge {
-            display: inline-block; background: #d9232e; color: #fff;
-            font-size: 0.72em; font-weight: 800; padding: 2px 7px;
-            border-radius: 999px; margin-bottom: 8px;
-        }
-        .menu-item-btn {
-            width: 100%; background: var(--bg-soft); color: var(--text-dark);
-            border: 1px solid var(--border-color); border-radius: 8px;
-            padding: 7px 10px; font-weight: 600; font-size: 0.82em;
-            cursor: pointer; margin-bottom: 6px; text-align: left;
-        }
-        .menu-item-btn:hover { background: #008053; color: #fff; border-color: #008053; }
-        .logout-btn {
-            width: 100%; background: #d9232e; color: #fff; border: none;
-            border-radius: 8px; padding: 7px 10px; font-weight: 700;
-            font-size: 0.82em; cursor: pointer;
-        }
+        .account-menu-name { font-size: 0.84em; font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--border-color); margin-bottom: 6px; word-break: break-word; }
+        .admin-badge { display: none; margin-left: 6px; background: #fef3c7; color: #92400e; font-size: 0.72em; padding: 2px 6px; border-radius: 999px; font-weight: 800; }
+        .account-menu-btn { width: 100%; text-align: left; background: transparent; border: none; color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 0.84em; font-weight: 600; cursor: pointer; }
+        .account-menu-btn:hover { background: var(--bg-soft); }
+        .account-menu-btn.danger { color: var(--accent-red); }
 
-        .modal-backdrop {
-            display: none; position: fixed; inset: 0; z-index: 9998;
-            background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center;
-            padding: 18px;
-        }
+        .lang-circle-group { display: inline-flex; align-items: center; gap: 7px; }
+        .lang-circle-btn { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; font-weight: 800; font-size: 0.72em; display: inline-flex; align-items: center; justify-content: center; }
+        .lang-circle-btn.flag-fr { background: linear-gradient(90deg, #0055a4 0% 33.33%, #ffffff 33.33% 66.66%, #ef4135 66.66% 100%); color: #111827; border-color: rgba(15, 23, 42, 0.25); }
+        .lang-circle-btn.flag-en { background: #1d4ed8; color: #ffffff; border-color: rgba(255,255,255,0.45); }
+        .lang-circle-btn.active { border-color: var(--accent-gold); transform: scale(1.08); }
+
+        .theme-toggle-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); cursor: pointer; font-size: 1em; }
+
+        .modal-backdrop { position: fixed; inset: 0; z-index: 3000; background: rgba(7, 15, 12, 0.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
         .modal-backdrop.open { display: flex; }
-        .modal-card {
-            width: 100%; max-width: 470px; max-height: 86vh; overflow-y: auto;
-            background: var(--bg-card); border-radius: 14px; padding: 24px;
-            border-top: 5px solid #008053; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
-        }
-        .modal-card h3 { margin: 0 0 8px 0; color: var(--text-dark); }
-        .auth-field {
-            width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 6px 0;
-            border: 1px solid var(--border-color); border-radius: 8px;
-            background: var(--bg-soft); color: var(--text-dark); font-size: 0.94em;
-        }
-        .rule-hint { font-size: 0.78em; color: var(--text-muted); margin-bottom: 6px; }
-        .consent-row {
-            display: flex; align-items: flex-start; gap: 8px;
-            font-size: 0.84em; color: var(--text-main); margin: 8px 0;
-        }
-        .consent-row input { margin-top: 3px; cursor: pointer; }
-        .charter-link {
-            color: #008053; font-weight: 700; text-decoration: underline; cursor: pointer;
-            background: none; border: none; padding: 0; font-size: inherit;
-        }
-        .auth-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-        .auth-btn-primary { background: #008053; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-        .auth-btn-danger { background: #d9232e; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-        .auth-btn-secondary { background: var(--bg-soft); color: var(--text-dark); border: 1px solid var(--border-color); border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
-        .auth-btn-ghost { background: transparent; color: var(--text-muted); border: none; padding: 6px; font-size: 0.88em; cursor: pointer; text-decoration: underline; }
-        .auth-msg { font-size: 0.85em; color: #d9232e; min-height: 18px; margin-top: 6px; font-weight: 600; }
-        .auth-msg.ok { color: #008053; }
+        .modal-card { width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto; background: var(--bg-container); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+        .modal-card h3 { margin-bottom: 8px; font-size: 1.25em; }
+        .modal-sub { font-size: 0.86em; color: var(--text-muted); margin-bottom: 14px; }
+        .modal-field { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.9em; margin-bottom: 10px; outline: none; }
+        .rule-hint { font-size: 0.78em; color: var(--text-muted); margin: -4px 0 10px; }
+        .modal-check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82em; color: var(--text-muted); margin-bottom: 10px; }
+        .modal-check input { margin-top: 3px; }
+        .link-inline-btn { background: none; border: none; color: var(--accent-green); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: inherit; }
+        .modal-submit { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--accent-green); color: #fff; font-weight: 700; font-size: 0.92em; cursor: pointer; margin-top: 4px; }
+        .modal-secondary { width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-card); color: var(--text-main); font-weight: 600; font-size: 0.85em; cursor: pointer; margin-top: 8px; }
+        .modal-msg { min-height: 18px; font-size: 0.82em; margin-top: 8px; color: var(--accent-red); font-weight: 600; }
+        .modal-msg.ok { color: var(--accent-green); }
+        .charter-body { font-size: 0.86em; color: var(--text-muted); max-height: 260px; overflow-y: auto; padding: 10px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border-color); margin-bottom: 12px; }
+        .charter-body p { margin-bottom: 8px; }
 
-        .fav-item {
-            background: var(--bg-soft); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
-            display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-        }
-        .fav-item-text { font-size: 0.88em; color: var(--text-main); cursor: pointer; flex: 1; }
-        .fav-del-btn {
-            background: transparent; color: #d9232e; border: 1px solid var(--border-color);
-            border-radius: 6px; padding: 3px 7px; font-size: 0.78em; cursor: pointer;
-        }
-        .help-chat-box {
-            max-height: 220px; overflow-y: auto; background: var(--bg-soft);
-            border: 1px solid var(--border-color); border-radius: 10px;
-            padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
-        }
-        .help-bubble { padding: 8px 11px; border-radius: 10px; font-size: 0.86em; background: var(--bg-card); border: 1px solid var(--border-color); }
-        .admin-box {
-            background: var(--bg-soft); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 0.86em;
-        }
+        .fav-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-color); margin-bottom: 8px; font-size: 0.86em; }
+        .fav-item-text { flex: 1; cursor: pointer; word-break: break-word; }
+        .fav-del-btn { background: transparent; border: 1px solid var(--border-color); color: var(--accent-red); border-radius: 7px; padding: 4px 8px; font-size: 0.76em; font-weight: 700; cursor: pointer; }
 
-        .cookie-banner {
-            display: none; position: fixed; bottom: 20px; left: 20px; z-index: 9990;
-            width: 320px; max-width: calc(100vw - 40px);
-            background: var(--bg-card); color: var(--text-main);
-            border: 1px solid var(--border-color); border-top: 4px solid #008053;
-            border-radius: 12px; padding: 16px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-        }
+        .help-chat-box { max-height: 210px; overflow-y: auto; padding: 10px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border-color); margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .help-bubble { padding: 8px 11px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-color); font-size: 0.84em; word-break: break-word; }
+        .admin-box { margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(217, 119, 6, 0.1); border: 1px solid rgba(217, 119, 6, 0.35); font-size: 0.84em; }
+
+        .cookie-banner { position: fixed; bottom: 20px; left: 20px; z-index: 2600; width: 350px; max-width: calc(100vw - 40px); background: var(--bg-container); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.28); display: none; }
         .cookie-banner.open { display: block; }
-        .cookie-banner h4 { margin: 0 0 6px 0; color: var(--text-dark); font-size: 1em; }
-        .cookie-banner p { margin: 0 0 12px 0; font-size: 0.85em; color: var(--text-muted); line-height: 1.45; }
-        .cookie-btn-group { display: flex; flex-direction: column; gap: 7px; }
+        .cookie-banner h4 { font-size: 0.95em; margin-bottom: 6px; }
+        .cookie-banner p { font-size: 0.82em; color: var(--text-muted); margin-bottom: 12px; }
+        .cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cookie-btn-accept { flex: 1; background: var(--accent-green); color: #fff; border: none; border-radius: 8px; padding: 8px 10px; font-size: 0.8em; font-weight: 700; cursor: pointer; }
+        .cookie-btn-essential { flex: 1; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 10px; font-size: 0.8em; font-weight: 700; cursor: pointer; }
 
-        .firewall-overlay {
-            position: fixed; inset: 0; background-color: #f4f6f8;
-            z-index: 9999; display: flex; align-items: center; justify-content: center;
-            padding: 24px; transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-        body.dark-mode .firewall-overlay { background-color: #0e1311; }
+        .firewall-overlay { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at top right, rgba(200, 16, 46, 0.28), transparent 45%), radial-gradient(circle at bottom left, rgba(0, 128, 83, 0.35), transparent 50%), #091310; color: #f4f8f6; display: flex; align-items: center; justify-content: center; padding: 20px; transition: opacity 0.45s ease, visibility 0.45s ease; }
         .firewall-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .firewall-card {
-            width: 100%; max-width: 560px; background: var(--bg-card);
-            border-radius: 14px; padding: 36px 32px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
-            border-top: 5px solid #008053;
-        }
-        .firewall-brand { font-size: 1.45em; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
-        .firewall-title { font-size: 1.3em; font-weight: 700; color: var(--text-dark); margin: 0 0 10px 0; }
-        .firewall-desc { color: var(--text-muted); font-size: 0.98em; margin: 0 0 24px 0; }
-        .firewall-box {
-            background: var(--bg-soft); border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 18px 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        }
-        .firewall-status-left { display: flex; align-items: center; gap: 14px; }
-        .firewall-spinner {
-            width: 28px; height: 28px; border: 3px solid #d5e5de;
-            border-top-color: #008053; border-radius: 50%;
-            animation: spinGuard 0.9s linear infinite; flex-shrink: 0;
-        }
-        .firewall-check {
-            width: 28px; height: 28px; border-radius: 50%;
-            background: #008053; color: #fff; display: none;
-            align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;
-        }
-        .firewall-overlay.verified .firewall-spinner { display: none; }
-        .firewall-overlay.verified .firewall-check { display: flex; }
-        @keyframes spinGuard { to { transform: rotate(360deg); } }
-        .firewall-label { font-weight: 700; color: var(--text-dark); font-size: 0.98em; }
-        .firewall-sub { font-size: 0.83em; color: var(--text-muted); }
-        .firewall-badge {
-            font-size: 0.78em; font-weight: 700; color: #008053;
-            background: #e6f4ee; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
-        }
-        .firewall-progress-wrap {
-            width: 100%; height: 7px; background: #e7ece9;
-            border-radius: 99px; overflow: hidden; margin-top: 16px;
-        }
-        .firewall-progress-bar {
-            width: 0%; height: 100%;
-            background: linear-gradient(90deg, #008053, #d9232e);
-            transition: width 3s linear;
-        }
-        .firewall-enter-btn {
-            margin-top: 24px; width: 100%; padding: 15px 24px;
-            font-size: 1.05em; font-weight: 700; border: none; border-radius: 10px;
-            background-color: #cbd5d0; color: #6b7771; cursor: not-allowed;
-        }
-        .firewall-enter-btn.ready {
-            background-color: #008053; color: #fff; cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 128, 83, 0.3);
-        }
-        .firewall-enter-btn.ready:hover { background-color: #d9232e; }
-        .firewall-footer { margin-top: 16px; font-size: 0.78em; color: var(--text-muted); text-align: center; }
+        .firewall-card { width: 100%; max-width: 480px; background: rgba(17, 27, 23, 0.92); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+        .firewall-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .firewall-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 215, 0, 0.14); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.35); padding: 5px 11px; border-radius: 999px; font-size: 0.75em; font-weight: 700; }
+        .firewall-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffd700; }
+        .firewall-overlay.verified .firewall-dot { background: #2ecc71; }
+        .firewall-card h2 { font-size: 1.45em; margin-bottom: 8px; color: #ffffff; }
+        .firewall-card p { font-size: 0.9em; color: #c5d3cd; margin-bottom: 18px; }
+        .firewall-status-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+        .firewall-status-row { display: flex; justify-content: space-between; font-size: 0.85em; margin-bottom: 8px; font-weight: 600; }
+        .firewall-progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+        .firewall-progress-bar { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00a86b, #ffd700); transition: width 3s linear; }
+        .firewall-enter-btn { width: 100%; padding: 12px 18px; border: none; border-radius: 12px; font-size: 0.95em; font-weight: 700; cursor: not-allowed; background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.55); }
+        .firewall-enter-btn.ready { cursor: pointer; background: linear-gradient(135deg, #008053, #00a86b); color: #ffffff; }
+        .firewall-foot { margin-top: 14px; font-size: 0.76em; color: #8fa39b; text-align: center; }
 
-        .site-wrapper { width: 100%; min-height: 100vh; padding-top: 58px; transition: width 0.3s ease; }
-        body.has-broadcast .site-wrapper { padding-top: 96px; }
-        body.has-countdown .site-wrapper { padding-top: 96px; }
-        body.has-broadcast.has-countdown .site-wrapper { padding-top: 134px; }
-        body.ai-open .site-wrapper { width: 50vw; }
-        @media (max-width: 768px) { body.ai-open .site-wrapper { width: 0; overflow: hidden; } }
-        header {
-            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-                        url('eau surf nazaré.jpg') center/cover no-repeat;
-            color: white; text-align: center; padding: 110px 20px;
-        }
-        header h1 { font-size: 3em; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
-        header p { font-size: 1.3em; max-width: 700px; margin: 0 auto 30px auto; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
-        .btn-tap {
-            display: inline-block; background-color: #008053; color: white;
-            padding: 13px 26px; font-size: 1.05em; font-weight: bold;
-            text-decoration: none; border-radius: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin-top: 10px;
-        }
-        .btn-tap:hover { background-color: #d9232e; }
-        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-        section[id] { scroll-margin-top: 78px; }
-        .intro { text-align: center; margin-bottom: 50px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
-        .card { background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
-        .card img { width: 100%; height: 220px; object-fit: cover; }
-        .card-content { padding: 20px; }
-        .card-content h3 { margin-top: 0; color: #008053; }
+        header { background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; color: #fff; text-align: center; padding: 64px 24px; }
+        header h1 { font-size: 2.6em; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+        header p { font-size: 1.15em; max-width: 650px; margin: 0 auto; opacity: 0.95; }
 
-        .map-section, .sim-section {
-            background: var(--bg-card); border-radius: 14px;
-            padding: 26px; margin: 40px 0; box-shadow: var(--shadow);
-        }
-        .map-section-header, .sim-header {
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
-        }
-        .map-section-header h2, .sim-header h2 { margin: 0; }
-        .city-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-        .city-search, .city-select {
-            padding: 10px 14px; border: 1px solid var(--border-color);
-            border-radius: 8px; font-size: 0.95em;
-            background: var(--bg-soft); color: var(--text-dark);
-        }
-        .city-search { flex: 1; min-width: 180px; }
-        .city-select { min-width: 180px; }
-        .map-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: stretch; }
-        @media (max-width: 820px) { .map-split { grid-template-columns: 1fr; } }
-        .map-frame-box {
-            border-radius: 12px; overflow: hidden;
-            border: 1px solid var(--border-color); min-height: 340px; background: var(--bg-soft);
-        }
-        .map-frame-box iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
-        .city-detail-box {
-            background: var(--bg-soft); border-left: 4px solid #008053;
-            border-radius: 10px; padding: 20px;
-            display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .city-detail-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .city-detail-box h3 { margin: 0 0 8px 0; color: var(--text-dark); font-size: 1.35em; }
-        .city-region-tag {
-            display: inline-block; background: #e6f4ee; color: #008053;
-            font-weight: 700; font-size: 0.82em; padding: 4px 10px; border-radius: 999px;
-        }
-        .fav-toggle-btn {
-            background: var(--bg-card); color: var(--text-dark);
-            border: 1.5px solid var(--border-color); border-radius: 999px;
-            padding: 4px 11px; font-size: 0.8em; font-weight: 700; cursor: pointer;
-        }
-        .fav-toggle-btn.is-fav { background: #d9232e; color: #fff; border-color: #d9232e; }
-        .city-quick-pills {
-            display: flex; flex-wrap: wrap; gap: 7px;
-            margin-top: 12px; max-height: 112px; overflow-y: auto;
-        }
-        .city-pill {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            color: var(--text-dark); border-radius: 999px;
-            padding: 4px 10px; font-size: 0.8em; cursor: pointer;
-        }
-        .city-pill:hover, .city-pill.active {
-            background: #008053; color: #fff; border-color: #008053;
-        }
+        .content { padding: 36px 32px; }
+        .intro { text-align: center; max-width: 740px; margin: 0 auto 36px; }
+        .intro h2 { color: var(--accent-green); font-size: 1.8em; margin-bottom: 12px; }
+        .intro p { color: var(--text-muted); font-size: 1.05em; }
 
-        .sim-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-        .sim-btn {
-            background: var(--bg-soft); color: var(--text-dark);
-            border: 1.5px solid var(--border-color); border-radius: 999px;
-            padding: 9px 16px; font-weight: 600; font-size: 0.92em; cursor: pointer;
-        }
-        .sim-btn.active, .sim-btn:hover { background: #008053; color: #fff; border-color: #008053; }
-        .share-sim-btn {
-            background: var(--bg-soft); color: var(--text-dark);
-            border: 1.5px solid var(--border-color); border-radius: 20px;
-            padding: 6px 14px; font-size: 0.85em; font-weight: 600; cursor: pointer;
-        }
-        .share-sim-btn:hover { background: #008053; color: #fff; border-color: #008053; }
-        .sim-output {
-            background: var(--bg-soft); border-left: 4px solid #008053;
-            border-radius: 10px; padding: 16px 20px; color: var(--text-main);
-        }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-bottom: 36px; }
+        .card { background: var(--bg-card); border-radius: 12px; padding: 22px; border: 1px solid var(--border-color); border-top: 4px solid var(--accent-green); }
+        .card:nth-child(2) { border-top-color: var(--accent-red); }
+        .card:nth-child(3) { border-top-color: var(--accent-gold); }
+        .card:nth-child(4) { border-top-color: #008053; }
+        .card h3 { margin-bottom: 10px; font-size: 1.18em; }
+        .card p { color: var(--text-muted); font-size: 0.94em; }
 
-        .highlight-box, .airline-box {
-            background-color: var(--bg-card); border-left: 5px solid #d9232e;
-            padding: 26px 30px; margin: 30px 0; border-radius: 8px; box-shadow: var(--shadow);
-        }
-        .airline-box { border-left-color: #008053; }
-        .airline-box h3 { margin-top: 0; color: #008053; }
-        .review-box {
-            background-color: var(--bg-review); border-left: 5px solid #008053;
-            padding: 25px 30px; margin: 30px 0; border-radius: 8px; box-shadow: var(--shadow);
-        }
-        .review-stars { color: #f5a623; font-size: 1.3em; margin-bottom: 10px; }
-        .review-text { font-style: italic; font-size: 1.1em; color: var(--text-dark); margin: 0 0 15px 0; }
-        .review-author { font-weight: bold; color: #008053; margin: 0; }
-        footer { background-color: #181c1a; color: #ddd; text-align: center; padding: 30px 20px; margin-top: 50px; }
-        footer a { color: #4cd964; text-decoration: none; font-weight: bold; }
-        .back-to-top {
-            position: fixed; bottom: 22px; left: 22px;
-            background-color: #222; color: white; border: none; border-radius: 50px;
-            padding: 12px 18px; font-size: 0.95em; font-weight: bold;
-            cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-            z-index: 900; text-decoration: none;
-        }
-        .back-to-top:hover { background-color: #008053; }
-        .ai-launcher {
-            position: fixed; bottom: 22px; right: 22px;
-            background: linear-gradient(135deg, #008053, #005c3b); color: white;
-            border: none; border-radius: 50px; padding: 14px 22px;
-            font-size: 1em; font-weight: bold; cursor: pointer;
-            display: flex; align-items: center; gap: 10px;
-            box-shadow: 0 6px 20px rgba(0, 128, 83, 0.4); z-index: 1000;
-        }
-        .ai-launcher.hidden { opacity: 0; pointer-events: none; }
-        .ai-sidebar {
-            position: fixed; top: 0; right: 0; width: 50vw; height: 100vh;
-            background-color: var(--bg-card); box-shadow: -6px 0 25px rgba(0, 0, 0, 0.25);
-            display: flex; flex-direction: column; z-index: 1100;
-            transform: translateX(100%); transition: transform 0.3s ease;
-            border-left: 3px solid #008053;
-        }
+        .map-section { background: var(--bg-soft); border-radius: 14px; padding: 24px; border: 1px solid var(--border-color); margin-bottom: 36px; }
+        .map-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+        .map-header h2 { color: var(--accent-green); font-size: 1.4em; }
+        .map-controls-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .city-filter-input { flex: 1; min-width: 190px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-container); color: var(--text-main); font-size: 0.9em; outline: none; }
+        .city-select { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-container); color: var(--text-main); font-weight: 600; font-size: 0.9em; cursor: pointer; outline: none; }
+        .map-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: stretch; }
+        .map-frame-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); min-height: 310px; background: var(--bg-card); }
+        .map-frame-wrap iframe { width: 100%; height: 100%; min-height: 310px; border: 0; display: block; }
+        .city-info-panel { background: var(--bg-card); border-radius: 12px; padding: 18px; border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+        .city-info-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+        .city-region-badge { display: inline-block; background: rgba(0, 128, 83, 0.14); color: var(--accent-green); font-weight: 700; font-size: 0.78em; padding: 4px 10px; border-radius: 999px; }
+        .fav-toggle-btn { background: var(--bg-soft); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 999px; padding: 5px 11px; font-size: 0.78em; font-weight: 700; cursor: pointer; }
+        .fav-toggle-btn.is-fav { background: rgba(255, 215, 0, 0.22); border-color: #d97706; color: #b45309; }
+        .city-info-panel h3 { font-size: 1.35em; margin-bottom: 8px; }
+        .city-info-panel p { font-size: 0.92em; color: var(--text-muted); }
+        .city-quick-pills { display: flex; flex-wrap: wrap; gap: 6px; max-height: 118px; overflow-y: auto; padding-right: 4px; }
+        .city-pill { border: 1px solid var(--border-color); background: var(--bg-soft); color: var(--text-main); border-radius: 999px; padding: 5px 11px; font-size: 0.78em; font-weight: 600; cursor: pointer; }
+        .city-pill.active { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+
+        .sim-section { background: var(--bg-soft); border-radius: 14px; padding: 24px; border: 1px solid var(--border-color); margin-bottom: 32px; }
+        .sim-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .sim-header h2 { color: var(--accent-green); font-size: 1.35em; }
+        .share-sim-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.8em; font-weight: 700; cursor: pointer; }
+        .sim-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .sim-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.84em; font-weight: 600; cursor: pointer; }
+        .sim-btn.active { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+        .sim-output { background: var(--bg-card); border-radius: 12px; padding: 16px; border: 1px solid var(--border-color); font-size: 0.92em; color: var(--text-muted); }
+
+        .highlight-box { background: var(--bg-soft); border-left: 5px solid var(--accent-red); padding: 22px 24px; border-radius: 8px; margin-bottom: 24px; }
+        .highlight-box h3 { color: var(--accent-red); margin-bottom: 8px; }
+        .highlight-box p { color: var(--text-muted); }
+
+        .airline-box { background: linear-gradient(135deg, rgba(0, 128, 83, 0.08), rgba(200, 16, 46, 0.07)); border: 1px solid var(--border-color); border-left: 5px solid var(--accent-green); padding: 22px 24px; border-radius: 10px; margin-bottom: 28px; }
+        .airline-box h3 { color: var(--accent-green); margin-bottom: 8px; font-size: 1.2em; }
+        .airline-box p { color: var(--text-muted); margin-bottom: 14px; font-size: 0.95em; }
+        .btn-tap { display: inline-block; background: linear-gradient(135deg, #c8102e, #9e0b22); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.92em; padding: 11px 18px; border-radius: 999px; }
+
+        .review-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 24px; text-align: center; }
+        .review-stars { color: #f59e0b; font-size: 1.2em; letter-spacing: 3px; margin-bottom: 8px; }
+        .review-text { font-style: italic; color: var(--text-main); max-width: 700px; margin: 0 auto 10px; font-size: 0.98em; }
+        .review-author { font-weight: 700; color: var(--accent-green); font-size: 0.9em; }
+
+        footer { background: #141a1d; color: #ccc; text-align: center; padding: 20px; font-size: 0.9em; }
+        footer a { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+        footer p + p { margin-top: 6px; }
+
+        .back-to-top { position: fixed; bottom: 24px; left: 24px; z-index: 900; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 999px; padding: 10px 15px; font-size: 0.84em; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+        body.cookie-locked .back-to-top { display: none; }
+
+        .ai-launcher { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #008053, #c8102e); color: #fff; border: none; border-radius: 999px; padding: 14px 20px; font-size: 0.98em; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+        .ai-launcher.hidden { display: none; }
+
+        .ai-sidebar { position: fixed; top: 0; right: 0; width: 410px; max-width: 100vw; height: 100vh; z-index: 1100; background: var(--bg-container); color: var(--text-main); border-left: 1px solid var(--border-color); box-shadow: -12px 0 40px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
         .ai-sidebar.open { transform: translateX(0); }
-        @media (max-width: 768px) { .ai-sidebar { width: 100vw; } }
-        .ai-header {
-            background: linear-gradient(135deg, #008053, #006642); color: white;
-            padding: 12px 16px; display: flex; justify-content: space-between;
-            align-items: center; gap: 10px; flex-wrap: wrap;
+
+        .ai-header { background: linear-gradient(135deg, #006600, #008053 55%, #c8102e); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .ai-header-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .ai-header-title h3 { font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ai-header-title span { font-size: 0.72em; opacity: 0.9; display: block; }
+        .ai-header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .quiz-score-badge { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffd700; border-radius: 999px; padding: 3px 8px; font-size: 0.72em; font-weight: 800; }
+        .ai-icon-btn, .ai-close-btn { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.9em; display: inline-flex; align-items: center; justify-content: center; }
+
+        .ai-messages { flex: 1; padding: 16px; overflow-y: auto; background: var(--bg-soft); display: flex; flex-direction: column; gap: 12px; }
+        .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 0.9em; word-wrap: break-word; }
+        .msg.bot { background: var(--bg-card); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border-color); }
+        .msg.user { background: var(--accent-green); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .msg-footer { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.72em; color: var(--text-muted); }
+        .msg-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+        .msg-action-btn { background: var(--bg-soft); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; padding: 2px 7px; font-size: 0.95em; cursor: pointer; font-weight: 600; }
+        .msg-action-btn.is-fav { background: rgba(255, 215, 0, 0.22); border-color: #d97706; color: #b45309; }
+
+        .ai-suggestions { padding: 8px 14px; background: var(--bg-container); border-top: 1px solid var(--border-color); display: flex; gap: 6px; flex-wrap: wrap; }
+        .suggestion-chip { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 999px; padding: 5px 11px; font-size: 0.76em; font-weight: 600; cursor: pointer; }
+
+        .ai-input-area { display: flex; padding: 12px; background: var(--bg-container); border-top: 1px solid var(--border-color); gap: 8px; }
+        .ai-input-area input { flex: 1; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 999px; font-size: 0.9em; outline: none; background: var(--bg-card); color: var(--text-main); }
+        .ai-input-area button { background: var(--accent-green); color: #fff; border: none; border-radius: 999px; padding: 0 18px; font-weight: 600; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            body.ai-open { padding-right: 20px; }
+            .ai-sidebar { width: 100vw; }
+            .map-grid { grid-template-columns: 1fr; }
+            .back-to-top { bottom: 84px; left: 16px; }
         }
-        .ai-header-title { display: flex; align-items: center; gap: 10px; }
-        .ai-header-title h3 { margin: 0; font-size: 1.02em; }
-        .ai-header-title span { font-size: 0.78em; opacity: 0.92; display: block; }
-        .ai-header-actions { display: flex; align-items: center; gap: 7px; }
-        .quiz-score-badge {
-            background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #fff; padding: 4px 10px; border-radius: 999px;
-            font-size: 0.8em; font-weight: 700; white-space: nowrap;
-        }
-        .lang-circle-group { display: inline-flex; align-items: center; gap: 6px; }
-        .lang-circle-btn {
-            width: 38px; height: 38px; border-radius: 50%;
-            font-size: 0.78em; font-weight: 800; line-height: 1; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center;
-            position: relative; overflow: hidden; color: #fff;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-            background-size: cover; background-position: center;
-        }
-        .lang-circle-btn::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); z-index: 0; }
-        .lang-circle-btn span { position: relative; z-index: 1; }
-        .lang-circle-btn.flag-en {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0L60 30M60 0L0 30' stroke='%23C8102E' stroke-width='3.5'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");
-        }
-        .lang-circle-btn.flag-fr {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' x='0' fill='%230055A4'/%3E%3Crect width='1' height='2' x='1' fill='%23FFFFFF'/%3E%3Crect width='1' height='2' x='2' fill='%23EF4135'/%3E%3C/svg%3E");
-        }
-        .lang-circle-btn.on-dark { border: 1.5px solid rgba(255, 255, 255, 0.65); }
-        .lang-circle-btn.on-dark.active { border: 2.5px solid #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45); }
-        .lang-circle-btn.on-light { border: 1.5px solid #9eb5aa; }
-        .lang-circle-btn.on-light.active { border: 2.5px solid #008053; box-shadow: 0 0 0 2px rgba(0, 128, 83, 0.28); }
-        .ai-icon-btn, .ai-close-btn {
-            background: rgba(255, 255, 255, 0.18); color: white; border: none;
-            width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .ai-close-btn { font-size: 1.15em; font-weight: bold; }
-        .ai-close-btn:hover { background-color: #d9232e; }
-        .ai-messages {
-            flex: 1; padding: 18px; overflow-y: auto;
-            background-color: var(--bg-chat); display: flex; flex-direction: column; gap: 13px;
-        }
-        .msg {
-            max-width: 87%; padding: 12px 16px; border-radius: 16px;
-            font-size: 0.95em; line-height: 1.55; word-wrap: break-word;
-        }
-        .msg.bot {
-            background-color: var(--bg-card); color: var(--text-main);
-            align-self: flex-start; border-bottom-left-radius: 4px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-left: 3px solid #008053;
-        }
-        .msg.user {
-            background-color: #008053; color: white;
-            align-self: flex-end; border-bottom-right-radius: 4px;
-        }
-        .msg.typing { font-style: italic; color: var(--text-muted); background-color: var(--bg-soft); border-left: none; }
-        .msg-footer {
-            display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 8px; margin-top: 8px; padding-top: 6px;
-            border-top: 1px solid var(--border-color);
-        }
-        .msg-meta { font-size: 0.74em; color: var(--text-muted); }
-        .msg-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .msg-action-btn {
-            background: var(--bg-soft); color: var(--text-dark);
-            border: 1px solid var(--border-color); border-radius: 12px;
-            padding: 2px 8px; font-size: 0.74em; cursor: pointer;
-        }
-        .msg-action-btn:hover, .msg-action-btn.is-fav { background: #d9232e; color: #fff; border-color: #d9232e; }
-        .ai-suggestions {
-            padding: 9px 14px; background-color: var(--bg-card);
-            border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 7px;
-        }
-        .suggestion-chip {
-            background-color: var(--bg-soft); color: #008053;
-            border: 1px solid #bde0d0; border-radius: 20px;
-            padding: 5px 11px; font-size: 0.81em; cursor: pointer;
-        }
-        body.dark-mode .suggestion-chip { color: #5ee3a8; border-color: #2f5b49; }
-        .suggestion-chip:hover { background-color: #008053; color: white; }
-        .ai-input-area {
-            display: flex; padding: 12px 14px;
-            background-color: var(--bg-card); border-top: 1px solid var(--border-color); gap: 9px;
-        }
-        .ai-input-area input {
-            flex: 1; padding: 11px 14px; border: 1px solid var(--border-color);
-            border-radius: 25px; font-size: 0.95em; outline: none;
-            background: var(--bg-soft); color: var(--text-dark);
-        }
-        .ai-input-area button {
-            background-color: #008053; color: white; border: none;
-            border-radius: 25px; padding: 0 18px; font-weight: bold; cursor: pointer;
-        }
-        .ai-input-area button:hover { background-color: #d9232e; }
     </style>
 </head>
 <body id="top">
-
     <div class="broadcast-banner" id="broadcastBanner">
         <span id="broadcastText"></span>
         <button type="button" class="broadcast-close" onclick="dismissBroadcast()">✕</button>
     </div>
 
-    <!-- Bandeau supérieur signalant le compte à rebours ou le mode maintenance -->
     <div class="maint-countdown-banner" id="maintCountdownBanner">
         <span id="maintCountdownText"></span>
     </div>
 
-    <!-- Écran bloquant lorsque la maintenance est active (visiteurs uniquement) -->
-    <div class="maintenance-overlay" id="maintenanceOverlay" role="dialog" aria-modal="true" aria-labelledby="maintOverlayTitle">
+    <div class="maintenance-overlay" id="maintenanceOverlay">
         <div class="maintenance-card">
-            <h2 id="maintOverlayTitle">🛠️ Site en maintenance</h2>
-            <p id="maintOverlayDesc" style="margin:0 0 14px 0;color:var(--text-muted);">
-                Le site est actuellement en cours de modification et de mise à jour. Les connexions des visiteurs sont temporairement suspendues.
-            </p>
+            <div style="font-size:2.4em;margin-bottom:10px;">🛠️</div>
+            <h1>Site en maintenance</h1>
+            <p>Le site est temporairement en maintenance. Merci de revenir dans quelques instants.</p>
         </div>
     </div>
 
-    <nav class="top-navbar" aria-label="Navigation principale">
-        <div class="nav-controls-left">
-            <button type="button" class="lang-circle-btn flag-en on-light" id="topBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
-            <button type="button" class="lang-circle-btn flag-fr on-light active" id="topBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
-            <button type="button" class="theme-toggle-btn" id="themeBtnTop" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
-        </div>
-        <div class="nav-links">
-            <a href="#destinations" id="navDest">Destinations</a>
-            <a href="#mapSection" id="navMap">Carte</a>
-            <a href="#itinerarySim" id="navSim">Itinéraires</a>
-            <a href="#gastronomie" id="navFood">Gastronomie</a>
-            <a href="#compagnie" id="navAirline">Vols</a>
-            <a href="#avis" id="navReview">Avis</a>
-        </div>
-        <div class="nav-right-group">
-            <button type="button" class="auth-open-btn" id="authOpenBtn" onclick="openAuthModal('login')">Connexion</button>
-            <button type="button" class="avatar-circle-btn" id="avatarCircleBtn" onclick="toggleAccountMenu()" style="display:none;" title="Mon compte">AA</button>
-            <div class="account-menu" id="accountMenu">
-                <div class="account-menu-name" id="accountMenuName"></div>
-                <div class="admin-badge" id="menuAdminBadge" style="display:none;">ADMIN · COCOLAFRITAS</div>
-                <button type="button" class="menu-item-btn" id="openMaintBtn" style="display:none;" onclick="openMaintenanceModal()">🛠️ Maintenance</button>
-                <button type="button" class="menu-item-btn" id="openFavsBtn" onclick="openFavoritesModal()">⭐ Favoris</button>
-                <button type="button" class="menu-item-btn" id="openHelpBtn" onclick="openHelpModal()">💬 Centre d'aide</button>
-                <button type="button" class="logout-btn" id="logoutBtn" onclick="logoutAccount()">Déconnexion</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Modale Maintenance (réservée à cocolafritas) -->
-    <div class="modal-backdrop" id="maintenanceModal" role="dialog" aria-modal="true" aria-labelledby="maintModalTitle">
-        <div class="modal-card">
-            <h3 id="maintModalTitle">🛠️ Gestion de la maintenance</h3>
-            <p style="margin:0 0 10px 0;font-size:0.88em;color:var(--text-muted);">
-                Choisis une durée (en secondes) avant l'activation automatique. Le bandeau supérieur reste affiché sans pouvoir être fermé pendant le compte à rebours.
-            </p>
-            <label for="maintSecondsInput" style="font-size:0.85em;font-weight:700;">Durée du compte à rebours (secondes) :</label>
-            <input type="number" id="maintSecondsInput" class="auth-field" min="1" max="86400" value="30">
-            <div id="maintStatusSummary" style="font-size:0.86em;font-weight:600;margin:8px 0;color:var(--text-dark);"></div>
-            <div class="auth-actions">
-                <button type="button" class="auth-btn-primary" onclick="startMaintenanceCountdown()">Lancer le compte à rebours</button>
-                <button type="button" class="auth-btn-danger" onclick="enableMaintenanceNow()">Activer la maintenance immédiatement</button>
-                <button type="button" class="auth-btn-secondary" onclick="disableMaintenanceNow()">Désactiver la maintenance / Annuler le décompte</button>
-                <button type="button" class="auth-btn-ghost" onclick="closeMaintenanceModal()">Fermer cette fenêtre</button>
-            </div>
+    <div class="cookie-banner" id="cookieBanner">
+        <h4 id="cookieTitle">🍪 Gestion des cookies</h4>
+        <p id="cookieDesc">Choisis tes préférences pour continuer la visite du site. Ce choix t'est demandé à chaque actualisation.</p>
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn-accept" id="cookieAcceptAllBtn" onclick="acceptCookies('all')">Tout accepter</button>
+            <button type="button" class="cookie-btn-essential" id="cookieEssentialBtn" onclick="acceptCookies('essential')">Cookies essentiels uniquement</button>
         </div>
     </div>
 
-    <!-- Modale Connexion / Inscription / Réinitialisation -->
-    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" id="authModal">
         <div class="modal-card">
             <div id="authLoginView">
                 <h3 id="authModalTitle">Connexion</h3>
-                <p id="authLoginSub" style="margin:0 0 10px 0;font-size:0.9em;color:var(--text-muted);">Entre ton nom d'utilisateur (3 caractères min.) et ton mot de passe.</p>
-                <input type="text" id="loginUsernameInput" class="auth-field" placeholder="Nom d'utilisateur">
-                <input type="password" id="loginPasswordInput" class="auth-field" placeholder="Mot de passe">
-                <div class="auth-msg" id="authMsgLogin"></div>
-                <div class="auth-actions">
-                    <button type="button" class="auth-btn-primary" id="loginSubmitBtn" onclick="loginWithCredentials()">Se connecter</button>
-                    <button type="button" class="auth-btn-secondary" id="switchToResetBtn" onclick="openAuthModal('reset')">Réinitialiser le mot de passe</button>
-                    <button type="button" class="auth-btn-secondary" id="switchToRegisterBtn" onclick="openAuthModal('register')">Créer un compte</button>
-                    <button type="button" class="auth-btn-ghost" id="browseWithoutLoginBtn" onclick="closeAuthModal()">Continuer sans connexion</button>
-                </div>
+                <p class="modal-sub" id="authLoginSub">Entre ton nom d'utilisateur (3 caractères min.) et ton mot de passe.</p>
+                <input type="text" id="loginUsernameInput" class="modal-field" placeholder="Nom d'utilisateur" autocomplete="username">
+                <input type="password" id="loginPasswordInput" class="modal-field" placeholder="Mot de passe" autocomplete="current-password">
+                <button type="button" class="modal-submit" id="loginSubmitBtn" onclick="loginWithCredentials()">Se connecter</button>
+                <button type="button" class="modal-secondary" id="switchToResetBtn" onclick="openAuthModal('reset')">Réinitialiser le mot de passe</button>
+                <button type="button" class="modal-secondary" id="switchToRegisterBtn" onclick="openAuthModal('register')">Créer un compte</button>
+                <button type="button" class="modal-secondary" id="browseWithoutLoginBtn" onclick="closeAuthModal()">Continuer sans connexion</button>
+                <div class="modal-msg" id="authMsgLogin"></div>
             </div>
 
             <div id="authResetView" style="display:none;">
                 <h3 id="resetTitle">Réinitialiser le mot de passe</h3>
-                <p id="resetSub" style="margin:0 0 10px 0;font-size:0.9em;color:var(--text-muted);">Choisis un nouveau mot de passe pour ton nom d'utilisateur existant.</p>
-                <input type="text" id="resetUsernameInput" class="auth-field" placeholder="Nom d'utilisateur">
-                <input type="password" id="resetNewPasswordInput" class="auth-field" placeholder="Nouveau mot de passe (min. 6 car., 1 majuscule, 1 chiffre)">
+                <p class="modal-sub" id="resetSub">Choisis un nouveau mot de passe pour ton nom d'utilisateur existant.</p>
+                <input type="text" id="resetUsernameInput" class="modal-field" placeholder="Nom d'utilisateur" autocomplete="username">
+                <input type="password" id="resetNewPasswordInput" class="modal-field" placeholder="Nouveau mot de passe (min. 6 car., 1 majuscule, 1 chiffre)" autocomplete="new-password">
                 <div class="rule-hint" id="resetRuleHint">Mot de passe : 6 caractères minimum, 1 majuscule et 1 chiffre.</div>
-                <div class="auth-msg" id="authMsgReset"></div>
-                <div class="auth-actions">
-                    <button type="button" class="auth-btn-primary" id="resetSubmitBtn" onclick="resetAccountPassword()">Enregistrer le nouveau mot de passe</button>
-                    <button type="button" class="auth-btn-secondary" id="backFromResetBtn" onclick="openAuthModal('login')">Retour à la connexion</button>
-                </div>
+                <button type="button" class="modal-submit" id="resetSubmitBtn" onclick="resetAccountPassword()">Enregistrer le nouveau mot de passe</button>
+                <button type="button" class="modal-secondary" id="backFromResetBtn" onclick="openAuthModal('login')">Retour à la connexion</button>
+                <div class="modal-msg" id="authMsgReset"></div>
             </div>
 
             <div id="authRegisterView" style="display:none;">
                 <h3 id="registerTitle">Créer un compte</h3>
-                <p id="registerSub" style="margin:0 0 10px 0;font-size:0.9em;color:var(--text-muted);">Renseigne ton prénom, ton nom, ton nom d'utilisateur et ton mot de passe.</p>
-                <input type="text" id="regFirstNameInput" class="auth-field" placeholder="Prénom">
-                <input type="text" id="regLastNameInput" class="auth-field" placeholder="Nom">
-                <input type="text" id="regUsernameInput" class="auth-field" placeholder="Nom d'utilisateur (min. 3 caractères)">
+                <p class="modal-sub" id="registerSub">Renseigne ton prénom, ton nom, ton nom d'utilisateur et ton mot de passe.</p>
+                <input type="text" id="regFirstNameInput" class="modal-field" placeholder="Prénom" autocomplete="given-name">
+                <input type="text" id="regLastNameInput" class="modal-field" placeholder="Nom" autocomplete="family-name">
+                <input type="text" id="regUsernameInput" class="modal-field" placeholder="Nom d'utilisateur (min. 3 caractères)" autocomplete="username">
                 <div class="rule-hint" id="userRuleHint">Nom d'utilisateur : au moins 3 caractères.</div>
-                <input type="password" id="regPasswordInput" class="auth-field" placeholder="Mot de passe (min. 6 car., 1 majuscule, 1 chiffre)">
+                <input type="password" id="regPasswordInput" class="modal-field" placeholder="Mot de passe (min. 6 car., 1 majuscule, 1 chiffre)" autocomplete="new-password">
                 <div class="rule-hint" id="passRuleHint">Mot de passe : 6 caractères minimum, 1 majuscule et 1 chiffre.</div>
-                <label class="consent-row">
+                <label class="modal-check">
                     <input type="checkbox" id="regCookiesCheck">
                     <span id="regCookiesLabel">J'accepte les cookies nécessaires au fonctionnement du site.</span>
                 </label>
-                <label class="consent-row">
+                <label class="modal-check">
                     <input type="checkbox" id="regCharterCheck">
-                    <span><span id="regCharterPrefix">J'accepte la</span> <button type="button" class="charter-link" id="openCharterBtn" onclick="openCharterModal()">Charte d'utilisation</button>.</span>
+                    <span><span id="regCharterPrefix">J'accepte la</span> <button type="button" class="link-inline-btn" id="openCharterBtn" onclick="openCharterModal()">Charte d'utilisation</button>.</span>
                 </label>
-                <div class="auth-msg" id="authMsgRegister"></div>
-                <div class="auth-actions">
-                    <button type="button" class="auth-btn-primary" id="registerSubmitBtn" onclick="registerAccount()">Valider et créer le compte</button>
-                    <button type="button" class="auth-btn-secondary" id="backToLoginBtn" onclick="openAuthModal('login')">J'ai déjà un compte</button>
-                    <button type="button" class="auth-btn-ghost" id="browseWithoutLoginBtn2" onclick="closeAuthModal()">Continuer sans connexion</button>
-                </div>
+                <button type="button" class="modal-submit" id="registerSubmitBtn" onclick="registerAccount()">Valider et créer le compte</button>
+                <button type="button" class="modal-secondary" id="backToLoginBtn" onclick="openAuthModal('login')">J'ai déjà un compte</button>
+                <button type="button" class="modal-secondary" id="browseWithoutLoginBtn2" onclick="closeAuthModal()">Continuer sans connexion</button>
+                <div class="modal-msg" id="authMsgRegister"></div>
             </div>
         </div>
     </div>
 
-    <!-- Modale Charte d'utilisation -->
-    <div class="modal-backdrop" id="charterModal" role="dialog" aria-modal="true" aria-labelledby="charterTitle">
+    <div class="modal-backdrop" id="maintenanceModal">
+        <div class="modal-card">
+            <h3>🛠️ Gestion de la maintenance</h3>
+            <p class="modal-sub" id="maintStatusSummary">État actuel : Site ouvert normalement.</p>
+            <label style="display:block;font-size:0.84em;font-weight:700;margin-bottom:6px;">Compte à rebours avant maintenance (en secondes) :</label>
+            <input type="number" id="maintSecondsInput" class="modal-field" min="1" max="3600" value="10">
+            <button type="button" class="modal-submit" onclick="startMaintenanceCountdown()">⏳ Lancer le compte à rebours</button>
+            <button type="button" class="modal-secondary" onclick="enableMaintenanceNow()">🔒 Activer la maintenance immédiatement</button>
+            <button type="button" class="modal-secondary" onclick="disableMaintenanceNow()">🔓 Désactiver la maintenance</button>
+            <button type="button" class="modal-secondary" onclick="closeMaintenanceModal()">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="charterModal">
         <div class="modal-card">
             <h3 id="charterTitle">📜 Charte d'utilisation</h3>
-            <div id="charterBody" style="font-size:0.9em;color:var(--text-main);"></div>
-            <div class="auth-actions">
-                <button type="button" class="auth-btn-primary" id="closeCharterBtn" onclick="closeCharterModal()">Fermer</button>
-            </div>
+            <div class="charter-body" id="charterBody"></div>
+            <button type="button" class="modal-secondary" id="closeCharterBtn" onclick="closeCharterModal()">Fermer</button>
         </div>
     </div>
 
-    <!-- Modale Favoris -->
-    <div class="modal-backdrop" id="favsModal" role="dialog" aria-modal="true" aria-labelledby="favsTitle">
+    <div class="modal-backdrop" id="favsModal">
         <div class="modal-card">
             <h3 id="favsTitle">⭐ Mes favoris</h3>
-            <div id="favsList" style="margin-top:10px;"></div>
-            <div class="auth-actions">
-                <button type="button" class="auth-btn-primary" id="closeFavsBtn" onclick="closeFavoritesModal()">Fermer</button>
-            </div>
+            <div id="favsList"></div>
+            <button type="button" class="modal-secondary" id="closeFavsBtn" onclick="closeFavoritesModal()">Fermer</button>
         </div>
     </div>
 
-    <!-- Modale Centre d'aide & Privilèges Admin -->
-    <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-backdrop" id="helpModal">
         <div class="modal-card">
             <h3 id="helpTitle">💬 Centre d'aide</h3>
             <div class="help-chat-box" id="helpChatBox"></div>
             <div style="display:flex;gap:8px;">
-                <input type="text" id="helpInput" class="auth-field" style="margin:0;flex:1;" placeholder="Écrire un message d'aide...">
-                <button type="button" class="auth-btn-primary" onclick="sendHelpMessage()">Envoyer</button>
+                <input type="text" id="helpInput" class="modal-field" style="margin-bottom:0;flex:1;" placeholder="Écrire un message d'aide..." onkeypress="if(event.key==='Enter')sendHelpMessage()">
+                <button type="button" class="modal-submit" style="width:auto;padding:0 16px;margin-top:0;" onclick="sendHelpMessage()">Envoyer</button>
             </div>
 
             <div class="admin-box" id="adminPrivilegesBox" style="display:none;">
-                <h4 style="margin:0 0 8px 0;color:#d9232e;">🛡️ Privilèges Admin (@cocolafritas)</h4>
-                <div id="adminStatsText" style="margin-bottom:8px;"></div>
-                <div style="font-weight:700;margin-bottom:4px;">Sessions enregistrées :</div>
-                <div id="adminSessionsList" style="margin-bottom:10px;"></div>
-                <div style="font-weight:700;margin-bottom:4px;">Annonce globale (connectés ou non) :</div>
-                <input type="text" id="broadcastInput" class="auth-field" placeholder="Ex. Maintenance prévue ce soir à 20h...">
-                <div style="display:flex;gap:8px;margin-top:6px;">
-                    <button type="button" class="auth-btn-primary" style="flex:1;" onclick="publishBroadcast()">Publier l'annonce</button>
-                    <button type="button" class="auth-btn-secondary" onclick="clearBroadcast()">Effacer</button>
-                </div>
-            </div>
-
-            <div class="auth-actions">
-                <button type="button" class="auth-btn-secondary" id="closeHelpBtn" onclick="closeHelpModal()">Fermer</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bandeau Cookies obligatoire en bas à gauche -->
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
-        <h4 id="cookieTitle">🍪 Gestion des cookies</h4>
-        <p id="cookieDesc">Choisis tes préférences pour continuer la visite du site. Ce choix t'est demandé à chaque actualisation.</p>
-        <div class="cookie-btn-group">
-            <button type="button" class="auth-btn-primary" id="cookieAcceptAllBtn" onclick="acceptCookies('all')">Tout accepter</button>
-            <button type="button" class="auth-btn-secondary" id="cookieEssentialBtn" onclick="acceptCookies('essential')">Cookies essentiels uniquement</button>
-        </div>
-    </div>
-
-    <!-- Vérificateur anti-bot -->
-    <div class="firewall-overlay" id="firewallOverlay" role="dialog" aria-modal="true" aria-labelledby="firewallTitle">
-        <div class="firewall-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                <div class="firewall-brand">portugal-evasion.local</div>
-                <div class="lang-circle-group">
-                    <button type="button" class="lang-circle-btn flag-en on-light" id="fwBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
-                    <button type="button" class="lang-circle-btn flag-fr on-light active" id="fwBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
-                </div>
-            </div>
-            <h2 class="firewall-title" id="firewallTitle">Vérification de sécurité en cours</h2>
-            <p class="firewall-desc" id="firewallDesc">Ce site utilise un module de protection local pour vérifier la session avant d'ouvrir l'expérience de voyage et l'assistant IA.</p>
-            <div class="firewall-box">
-                <div class="firewall-status-left">
-                    <div class="firewall-spinner" id="firewallSpinner"></div>
-                    <div class="firewall-check" id="firewallCheck">✓</div>
-                    <div>
-                        <div class="firewall-label" id="firewallLabel">Vérification de la connexion...</div>
-                        <div class="firewall-sub" id="firewallSub">Contrôle d'intégrité en cours (3 s)</div>
+                <strong>👑 Espace développeur (@cocolafritas)</strong>
+                <div id="adminStatsText" style="margin:6px 0 10px;"></div>
+                <div style="margin-bottom:10px;">
+                    <div style="font-weight:700;margin-bottom:4px;">📢 Bandeau d'annonce global :</div>
+                    <div style="display:flex;gap:6px;">
+                        <input type="text" id="broadcastInput" class="modal-field" style="margin-bottom:0;flex:1;" placeholder="Message à diffuser...">
+                        <button type="button" class="modal-submit" style="width:auto;padding:0 12px;margin-top:0;" onclick="publishBroadcast()">Publier</button>
+                        <button type="button" class="modal-secondary" style="width:auto;padding:0 10px;margin-top:0;" onclick="clearBroadcast()">Effacer</button>
                     </div>
                 </div>
-                <div class="firewall-badge" id="firewallBadge">PARE-FEU ACTIF</div>
+                <div style="font-weight:700;margin-bottom:4px;">👥 Comptes inscrits :</div>
+                <div id="adminSessionsList" style="max-height:110px;overflow-y:auto;"></div>
             </div>
-            <div class="firewall-progress-wrap"><div class="firewall-progress-bar" id="firewallProgressBar"></div></div>
-            <button class="firewall-enter-btn" id="firewallEnterBtn" onclick="enterProtectedSite()" disabled>Vérification en cours...</button>
-            <div class="firewall-footer" id="firewallFooter">Protection session · Projet Portugal par Côme Le Nail</div>
+
+            <button type="button" class="modal-secondary" id="closeHelpBtn" onclick="closeHelpModal()">Fermer</button>
         </div>
     </div>
 
-    <div class="site-wrapper" id="siteWrapper">
+    <div class="firewall-overlay" id="firewallOverlay">
+        <div class="firewall-card">
+            <div class="firewall-top">
+                <div class="firewall-badge">
+                    <span class="firewall-dot"></span>
+                    <span id="firewallBadge">PARE-FEU ACTIF</span>
+                </div>
+                <div class="lang-circle-group">
+                    <button type="button" class="lang-circle-btn flag-en" id="fwBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
+                    <button type="button" class="lang-circle-btn flag-fr active" id="fwBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
+                </div>
+            </div>
+            <h2 id="firewallTitle">Vérification de sécurité en cours</h2>
+            <p id="firewallDesc">Ce site utilise un module de protection local pour vérifier la session avant d'ouvrir l'expérience de voyage et l'assistant IA.</p>
+            <div class="firewall-status-box">
+                <div class="firewall-status-row">
+                    <span id="firewallLabel">Vérification de la connexion...</span>
+                    <span id="firewallSub">Contrôle d'intégrité en cours (3 s)</span>
+                </div>
+                <div class="firewall-progress-track">
+                    <div class="firewall-progress-bar" id="firewallProgressBar"></div>
+                </div>
+            </div>
+            <button type="button" class="firewall-enter-btn" id="firewallEnterBtn" disabled onclick="enterProtectedSite()">Vérification en cours...</button>
+            <div class="firewall-foot" id="firewallFooter">Protection session · Projet Portugal par Côme Le Nail</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="top-bar">
+            <nav class="top-nav">
+                <a href="#destinations" id="navDest">Destinations</a>
+                <a href="#mapSection" id="navMap">Carte</a>
+                <a href="#itinerarySim" id="navSim">Itinéraires</a>
+                <a href="#gastronomie" id="navFood">Gastronomie</a>
+                <a href="#compagnie" id="navAirline">Vols</a>
+                <a href="#centre-aide" id="navHelp">Centre d'aide</a>
+            </nav>
+            <div class="top-controls">
+                <button type="button" class="auth-open-btn" id="authOpenBtn" onclick="openAuthModal('login')">Connexion</button>
+                <button type="button" class="avatar-circle-btn" id="avatarCircleBtn" onclick="toggleAccountMenu()" title="Mon compte"></button>
+                <div class="account-menu" id="accountMenu">
+                    <div class="account-menu-name">
+                        <span id="accountMenuName"></span>
+                        <span class="admin-badge" id="menuAdminBadge">DEV</span>
+                    </div>
+                    <button type="button" class="account-menu-btn" id="openMaintBtn" style="display:none;" onclick="openMaintenanceModal()">🛠️ Maintenance</button>
+                    <button type="button" class="account-menu-btn" id="openFavsBtn" onclick="openFavoritesModal()">⭐ Favoris</button>
+                    <button type="button" class="account-menu-btn" id="openHelpBtn" onclick="openHelpModal()">💬 Centre d'aide</button>
+                    <button type="button" class="account-menu-btn danger" id="logoutBtn" onclick="logoutAccount()">Déconnexion</button>
+                </div>
+                <div class="lang-circle-group">
+                    <button type="button" class="lang-circle-btn flag-en" id="topBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
+                    <button type="button" class="lang-circle-btn flag-fr active" id="topBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
+                </div>
+                <button type="button" class="theme-toggle-btn" id="themeBtnTop" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
+            </div>
+        </div>
+
         <header>
-            <h1 id="heroTitle" class="text-fx-grad">Explorez le Portugal</h1>
-            <p id="heroSubtitle" class="text-fx-glow">Entre falaises dorées, ruelles historiques et gastronomie ensoleillée, laissez-vous séduire par le charme authentique de la péninsule ibérique.</p>
+            <h1 id="heroTitle">Explorez le Portugal</h1>
+            <p id="heroSubtitle">Entre falaises dorées, ruelles historiques et gastronomie ensoleillée, laissez-vous séduire par le charme authentique de la péninsule ibérique.</p>
         </header>
 
-        <div class="container">
+        <div class="content">
             <section class="intro">
-                <h2 id="introTitle" class="text-fx-grad">Pourquoi choisir le Portugal ?</h2>
+                <h2 id="introTitle">Pourquoi choisir le Portugal ?</h2>
                 <p id="introText">Avec plus de 300 jours de soleil par an, un accueil chaleureux et des paysages à couper le souffle, le Portugal est une destination captivante à environ 1 454 km en avion de Paris.</p>
             </section>
 
-            <section class="grid" id="destinations">
-                <div class="card">
-                    <img src="images tram lisbonne.jpg" alt="Tramway jaune à Lisbonne">
-                    <div class="card-content">
-                        <h3 id="card1Title">Lisbonne, la ville aux sept collines</h3>
-                        <p id="card1Text">Montez à bord du mythique tramway 28, perdez-vous dans les ruelles d'Alfama au son du Fado et admirez la vue depuis les nombreux miradouros.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="image eau algavre.jpg" alt="Grotte de Benagil et eau turquoise en Algarve">
-                    <div class="card-content">
-                        <h3 id="card2Title">L'Algarve et ses criques secrètes</h3>
-                        <p id="card2Text">Au sud du pays, profitez des plages de sable fin bordées de falaises ocres spectaculaires et d'une eau cristalline idéale pour la baignade.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="image pont de porto.jpg" alt="Pont Dom Luís I à Porto">
-                    <div class="card-content">
-                        <h3 id="card3Title">Porto et la vallée du Douro</h3>
-                        <p id="card3Text">Traversez l'imposant pont Dom Luís I, admirez les façades recouvertes d'azulejos et explorez les célèbres caves de Vila Nova de Gaia.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <img src="image fatima.jpg" alt="Grande esplanade et basilique du sanctuaire de Fátima au Portugal">
-                    <div class="card-content">
-                        <h3 id="card4Title">Fátima, haut lieu de recueillement</h3>
-                        <p id="card4Text">Au cœur du Portugal, découvrez la grande esplanade de Fátima, sa basilique et l'atmosphère paisible d'une étape incontournable entre Lisbonne et Porto.</p>
-                    </div>
-                </div>
+            <section class="cards" id="destinations">
+                <article class="card">
+                    <h3 id="card1Title">Lisbonne, la ville aux sept collines</h3>
+                    <p id="card1Text">Montez à bord du mythique tramway 28, perdez-vous dans les ruelles d'Alfama au son du Fado et admirez la vue depuis les nombreux miradouros.</p>
+                </article>
+                <article class="card">
+                    <h3 id="card2Title">L'Algarve et ses criques secrètes</h3>
+                    <p id="card2Text">Au sud du pays, profitez des plages de sable fin bordées de falaises ocres spectaculaires et d'une eau cristalline idéale pour la baignade.</p>
+                </article>
+                <article class="card">
+                    <h3 id="card3Title">Porto et la vallée du Douro</h3>
+                    <p id="card3Text">Traversez l'imposant pont Dom Luís I, admirez les façades recouvertes d'azulejos et explorez les célèbres caves de Vila Nova de Gaia.</p>
+                </article>
+                <article class="card">
+                    <h3 id="card4Title">Fátima, haut lieu de recueillement</h3>
+                    <p id="card4Text">Au cœur du Portugal, découvrez la grande esplanade de Fátima, sa basilique et l'atmosphère paisible d'une étape incontournable entre Lisbonne et Porto.</p>
+                </article>
             </section>
 
             <section class="map-section" id="mapSection">
-                <div class="map-section-header">
-                    <h2 id="mapSectionTitle" class="text-fx-grad">🗺️ Carte interactive & 90 villes du Portugal</h2>
-                    <span id="mapCounterLabel" style="font-size:0.88em;color:var(--text-muted);font-weight:600;">90 destinations</span>
+                <div class="map-header">
+                    <h2 id="mapSectionTitle">🗺️ Carte interactive &amp; 90 villes du Portugal</h2>
+                    <span style="font-size:0.85em;color:var(--text-muted);" id="mapCounterLabel">90 destinations</span>
                 </div>
-                <div class="city-controls">
-                    <input type="text" id="citySearch" class="city-search" placeholder="Rechercher une ville..." oninput="filterCities()">
-                    <select id="regionFilter" class="city-select" aria-label="Filtrer par région" onchange="filterCities()"></select>
-                    <select id="citySelect" class="city-select" aria-label="Choisir une ville du Portugal" onchange="selectCityByName(this.value)"></select>
+                <div class="map-controls-bar">
+                    <select id="regionFilter" class="city-select" onchange="filterCities()" aria-label="Filtrer par région"></select>
+                    <input type="text" id="citySearch" class="city-filter-input" placeholder="Rechercher une ville..." oninput="filterCities()">
+                    <select id="citySelect" class="city-select" onchange="selectCityByName(this.value)" aria-label="Choisir une ville du Portugal"></select>
                 </div>
-                <div class="map-split">
-                    <div class="map-frame-box">
-                        <iframe id="googleMapFrame" title="Google Maps Portugal" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Lisboa,Portugal&output=embed"></iframe>
+                <div class="map-grid">
+                    <div class="map-frame-wrap">
+                        <iframe id="googleMapFrame" src="https://www.google.com/maps?q=Lisboa,Portugal&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte du Portugal"></iframe>
                     </div>
-                    <div class="city-detail-box">
+                    <div class="city-info-panel">
                         <div>
-                            <div class="city-detail-top">
-                                <span class="city-region-tag" id="cityRegionTag">Région : Lisbonne</span>
+                            <div class="city-info-top">
+                                <span class="city-region-badge" id="cityRegionTag">Région : Lisbonne</span>
                                 <button type="button" class="fav-toggle-btn" id="cityFavBtn" onclick="toggleCityFavorite()">☆ Favoris</button>
                             </div>
                             <h3 id="cityDetailTitle">Lisbonne</h3>
-                            <p id="cityDetailDesc" style="margin:0;color:var(--text-main);">Capitale vibrante sur sept collines, réputée pour le tramway 28, l'Alfama, le Fado et ses miradouros.</p>
+                            <p id="cityDetailDesc">Capitale vibrante sur sept collines, réputée pour le tramway 28, l'Alfama, le Fado et ses miradouros.</p>
                         </div>
                         <div>
-                            <div id="cityQuickLabel" style="font-size:0.82em;font-weight:700;color:var(--text-muted);margin-top:14px;">Accès rapide :</div>
+                            <div style="font-size:0.8em;color:var(--text-muted);margin-bottom:6px;" id="cityQuickLabel">Accès rapide :</div>
                             <div class="city-quick-pills" id="cityQuickPills"></div>
                         </div>
                     </div>
@@ -861,19 +516,19 @@
 
             <section class="sim-section" id="itinerarySim">
                 <div class="sim-header">
-                    <h2 id="simTitle" class="text-fx-grad">🧭 Simulateur d'itinéraire rapide</h2>
+                    <h2 id="simTitle">🧭 Simulateur d'itinéraire rapide</h2>
                     <button type="button" class="share-sim-btn" id="shareSimBtn" onclick="shareItinerary()">📋 Partager l'itinéraire</button>
                 </div>
                 <div class="sim-buttons">
                     <button type="button" class="sim-btn active" id="simBtnWeekend" onclick="showSimItinerary('weekend')">Week-end détente</button>
-                    <button type="button" class="sim-btn" id="simBtnRoadtrip" onclick="showSimItinerary('roadtrip')">Road-trip côte & vagues</button>
-                    <button type="button" class="sim-btn" id="simBtnCulture" onclick="showSimItinerary('culture')">Culture & patrimoine</button>
+                    <button type="button" class="sim-btn" id="simBtnRoadtrip" onclick="showSimItinerary('roadtrip')">Road-trip côte &amp; vagues</button>
+                    <button type="button" class="sim-btn" id="simBtnCulture" onclick="showSimItinerary('culture')">Culture &amp; patrimoine</button>
                 </div>
                 <div class="sim-output" id="simOutput"></div>
             </section>
 
             <section class="highlight-box" id="gastronomie">
-                <h3 id="foodTitle" class="text-fx-grad">🥧 Une gastronomie généreuse</h3>
+                <h3 id="foodTitle">🥧 Une gastronomie généreuse</h3>
                 <p id="foodText">Impossible de visiter le Portugal sans goûter aux célèbres <strong>Pastéis de Nata</strong> encore tièdes saupoudrés de cannelle, au <em>bacalhau</em> grillé et fraîchement pêché ou encore à la fameuse <em>Francesinha</em> de Porto.</p>
             </section>
 
@@ -883,10 +538,13 @@
                 <a href="https://www.flytap.com" target="_blank" rel="noopener noreferrer" class="btn-tap" id="tapBtn">✈️ Réserver votre vol avec TAP Air Portugal (flytap.com)</a>
             </section>
 
-            <section class="review-box" id="avis">
+            <section class="review-box" id="centre-aide">
                 <div class="review-stars">★★★★★</div>
-                <p class="review-text text-fx-glow" id="reviewText">« Un séjour inoubliable ! Nous avons pris un vol en amoureux avec TAP Air Portugal jusqu'à Lisbonne. Entre les balades en tramway, la gentillesse des habitants, les couchers de soleil sur l'Algarve et les Pastéis de Nata dégustés chaque matin, tout était parfait. Je recommande à 100 % ! »</p>
-                <p class="review-author" id="reviewAuthor">— Camille M., partie en séjour à Lisbonne & Faro</p>
+                <p class="review-text" id="reviewText">« Un séjour inoubliable ! Nous avons pris un vol en amoureux avec TAP Air Portugal jusqu'à Lisbonne. Entre les balades en tramway, la gentillesse des habitants, les couchers de soleil sur l'Algarve et les Pastéis de Nata dégustés chaque matin, tout était parfait. Je recommande à 100 % ! »</p>
+                <p class="review-author" id="reviewAuthor">— Camille M., partie en séjour à Lisbonne &amp; Faro</p>
+                <div style="margin-top:16px;">
+                    <button type="button" class="auth-open-btn" onclick="openHelpModal()">💬 Ouvrir le Centre d'aide</button>
+                </div>
             </section>
         </div>
 
@@ -914,10 +572,10 @@
             <div class="ai-header-actions">
                 <span class="quiz-score-badge" id="quizScoreBadge">🎯 Score : 0/0</span>
                 <div class="lang-circle-group">
-                    <button type="button" class="lang-circle-btn flag-en on-dark" id="aiBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
-                    <button type="button" class="lang-circle-btn flag-fr on-dark active" id="aiBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
+                    <button type="button" class="lang-circle-btn flag-en" id="aiBtnEn" onclick="setLanguage('en')" title="English"><span>EN</span></button>
+                    <button type="button" class="lang-circle-btn flag-fr active" id="aiBtnFr" onclick="setLanguage('fr')" title="Français"><span>FR</span></button>
                 </div>
-                <button type="button" class="theme-toggle-btn on-dark" id="themeBtnAi" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
+                <button type="button" class="theme-toggle-btn" id="themeBtnAi" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
                 <button type="button" class="ai-icon-btn" id="clearChatBtn" onclick="clearConversation()" title="Effacer la conversation">🗑️</button>
                 <button type="button" class="ai-close-btn" onclick="toggleAI(false)" title="Close / Réduire (Échap)">✕</button>
             </div>
@@ -950,6 +608,7 @@
         const STORAGE_HELP_KEY = "portugal_help_msgs_v1";
         const STORAGE_BROADCAST_KEY = "portugal_broadcast_v1";
         const STORAGE_MAINT_KEY = "portugal_maintenance_state_v1";
+        const MAINT_CHANNEL_NAME = "portugal_maint_sync_channel";
 
         const conversationHistory = [];
         let lastSentTime = 0, currentLang = "fr", firewallDone = false;
@@ -960,111 +619,51 @@
         let helpMessages = [];
         let maintState = { active: false, endAt: 0 };
         let maintTimerId = null;
+        let maintChannel = null;
+
+        try {
+            if ("BroadcastChannel" in window) {
+                maintChannel = new BroadcastChannel(MAINT_CHANNEL_NAME);
+                maintChannel.onmessage = (event) => {
+                    if (event.data && event.data.type === "MAINT_UPDATE") {
+                        maintState = {
+                            active: Boolean(event.data.state.active),
+                            endAt: Number(event.data.state.endAt) || 0
+                        };
+                        syncMaintenanceUI();
+                    }
+                };
+            }
+        } catch (_) {}
 
         const PORTUGAL_CITIES = [
             { name: "Lisbonne", query: "Lisboa, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Capitale vibrante sur sept collines, réputée pour le tramway 28, l'Alfama, le Fado et ses miradouros.", descEn: "Vibrant capital across seven hills, known for Tram 28, Alfama, Fado and scenic miradouros." },
             { name: "Porto", query: "Porto, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville historique au bord du Douro, célèbre pour le pont Dom Luís I, les azulejos et les caves de Gaia.", descEn: "Historic city along the Douro River, famous for the Dom Luís I Bridge, azulejos and wine cellars." },
             { name: "Vila Nova de Gaia", query: "Vila Nova de Gaia, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Face à Porto sur la rive sud du Douro, connue pour ses célèbres caves de vin de Porto et ses promenades fluviales.", descEn: "Across the Douro from Porto, famous for historic port wine cellars and riverside walks." },
-            { name: "Amadora", query: "Amadora, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Ville dynamique de l'aire métropolitaine de Lisbonne, ouverte sur la culture urbaine et la bande dessinée.", descEn: "Dynamic municipality in Greater Lisbon known for cultural life and comic-art heritage." },
-            { name: "Braga", query: "Braga, Portugal", regionFr: "Nord", regionEn: "North", descFr: "L'une des plus anciennes villes du pays, célèbre pour son patrimoine baroque, ses places animées et le Bom Jesus.", descEn: "One of Portugal's oldest cities, known for baroque landmarks, lively squares and Bom Jesus." },
-            { name: "Funchal", query: "Funchal, Madeira, Portugal", regionFr: "Madère", regionEn: "Madeira", descFr: "Capitale de l'archipel de Madère, entourée de montagnes verdoyantes, de jardins botaniques et de l'Atlantique.", descEn: "Capital of Madeira, framed by lush mountains, botanical gardens and Atlantic views." },
+            { name: "Braga", query: "Braga, Portugal", regionFr: "Nord", regionEn: "North", descFr: "L'une des plus anciennes villes du pays, célèbre pour son patrimoine baroque et le Bom Jesus.", descEn: "One of Portugal's oldest cities, known for baroque landmarks and Bom Jesus." },
+            { name: "Funchal", query: "Funchal, Madeira, Portugal", regionFr: "Madère", regionEn: "Madeira", descFr: "Capitale de Madère, entourée de montagnes verdoyantes, de jardins botaniques et de l'Atlantique.", descEn: "Capital of Madeira, framed by lush mountains, botanical gardens and Atlantic views." },
             { name: "Coimbra", query: "Coimbra, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ancienne capitale et ville universitaire historique dominant le fleuve Mondego.", descEn: "Former capital and historic university city overlooking the Mondego River." },
-            { name: "Setúbal", query: "Setúbal, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Ville portuaire entre l'estuaire du Sado et le parc naturel d'Arrábida, réputée pour sa gastronomie de la mer.", descEn: "Harbor city between the Sado estuary and Arrábida hills, known for fresh seafood." },
-            { name: "Almada", query: "Almada, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Située face à Lisbonne de l'autre côté du Tage, offrant des vues panoramiques et la côte de Costa da Caparica.", descEn: "Across the Tagus from Lisbon, offering sweeping views and the beaches of Costa da Caparica." },
-            { name: "Agualva-Cacém", query: "Agualva-Cacem, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Ville résidentielle active de la banlieue de Lisbonne, proche des palais et forêts de Sintra.", descEn: "Active suburban town near Lisbon with quick access to Sintra's palaces and hills." },
-            { name: "Queluz", query: "Queluz, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Connue pour son élégant palais national et ses jardins à la française entre Lisbonne et Sintra.", descEn: "Known for its palace and formal gardens between Lisbon and Sintra." },
-            { name: "Rio Tinto", query: "Rio Tinto, Gondomar, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville animée du Grand Porto offrant un accès rapide au centre historique et à la vallée du Douro.", descEn: "Lively town in Greater Porto with easy access to the city center and Douro Valley." },
-            { name: "Barreiro", query: "Barreiro, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Ville riveraine du Tage reliée en ferry à Lisbonne, avec de longues berges et un passé industriel maritime.", descEn: "Tagus waterfront town linked by ferry to Lisbon with broad riverfront promenades." },
-            { name: "Guimarães", query: "Guimaraes, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Souvent surnommée le berceau du Portugal, avec son centre médiéval préservé et son château.", descEn: "Often called the birthplace of Portugal, featuring a preserved medieval center and castle." },
-            { name: "Odivelas", query: "Odivelas, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Commune au nord de Lisbonne marquée par son patrimoine monastique et son dynamisme local.", descEn: "Municipality north of Lisbon featuring historic monastic heritage and local life." },
-            { name: "Évora", query: "Evora, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville d'art de l'Alentejo au riche patrimoine romain, médiéval et Renaissance au cœur des plaines dorées.", descEn: "Alentejo heritage city rich in Roman, medieval and Renaissance landmarks amid golden plains." },
-            { name: "Aveiro", query: "Aveiro, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Surnommée la Venise du Portugal pour ses canaux, ses bateaux moliceiros colorés et ses salines.", descEn: "Known as the Venice of Portugal for its canals, colorful moliceiro boats and salt flats." },
-            { name: "Gondomar", query: "Gondomar, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville le long du Douro réputée pour sa tradition de joaillerie et d'orfèvrerie filigrane.", descEn: "Douro riverside city renowned for traditional goldsmithing and filigree craft." },
-            { name: "Leiria", query: "Leiria, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville du centre du Portugal dominée par son château médiéval et proche des côtes et de Fátima.", descEn: "Central Portuguese city crowned by a medieval castle, close to the coast and Fátima." },
-            { name: "Viseu", query: "Viseu, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville lumineuse des hauts plateaux, entourée de vignobles du Dão et dotée d'un centre historique soigné.", descEn: "Bright highland city surrounded by Dão vineyards with a charming historic core." },
-            { name: "Fafe", query: "Fafe, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du nord entourée de collines boisées et de paysages ruraux typiques du Minho.", descEn: "Northern town surrounded by wooded hills and traditional Minho countryside." },
-            { name: "Loures", query: "Loures, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Territoire varié aux portes de Lisbonne alliant zones urbaines, coteaux agricoles et espaces verts.", descEn: "Varied area on Lisbon's edge blending urban hubs, rolling hills and green spaces." },
-            { name: "Matosinhos", query: "Matosinhos, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Port maritime et station balnéaire de Porto, célèbre pour son poisson grillé et ses vagues de surf.", descEn: "Coastal hub of Porto famous for grilled seafood, harbor life and surfing." },
-            { name: "Vila Nova de Famalicão", query: "Vila Nova de Famalicao, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville dynamique du nord du Portugal entre Porto et Braga, mêlant parcs, culture et industrie.", descEn: "Dynamic northern city between Porto and Braga combining parks, culture and enterprise." },
-            { name: "Portimão", query: "Portimao, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Grande ville de l'Algarve occidental, réputée pour sa marina, ses plages et la proximité de Praia da Rocha.", descEn: "Major western Algarve city known for its marina, beaches and proximity to Praia da Rocha." },
-            { name: "Faro", query: "Faro, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Capitale de l'Algarve, porte d'entrée vers le parc naturel de Ria Formosa et ses îles barrières.", descEn: "Capital of the Algarve and gateway to the Ria Formosa lagoon and barrier islands." },
-            { name: "Seixal", query: "Seixal, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Ville située au bord de la baie du Tage face à Lisbonne, avec un front de mer paisible.", descEn: "Town on the Tagus bay facing Lisbon with a calm waterfront promenade." },
-            { name: "Montijo", query: "Montijo, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Ville de la rive sud du Tage ouverte sur les marais salants et les plaines agricoles.", descEn: "South-bank Tagus town opening onto salt marshes and agricultural plains." },
-            { name: "Póvoa de Varzim", query: "Povoa de Varzim, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Station balnéaire historique du littoral nord, connue pour ses plages, sa promenade et ses traditions maritimes.", descEn: "Historic northern seaside resort known for sandy beaches, promenade and maritime traditions." },
-            { name: "Vila do Conde", query: "Vila do Conde, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville côtière à l'embouchure de l'Ave, marquée par son aqueduc, son couvent et son port.", descEn: "Coastal town at the mouth of the Ave River, known for its aqueduct, monastery and harbor." },
-            { name: "Ermesinde", query: "Ermesinde, Valongo, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville ferroviaire et urbaine de l'est du Grand Porto, bien reliée au centre et aux sentiers de Valongo.", descEn: "Urban rail hub east of Greater Porto with easy access to the city and Valongo trails." },
-            { name: "Maia", query: "Maia, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville moderne du Grand Porto mêlant espaces verts, équipements sportifs et connexions rapides.", descEn: "Modern Greater Porto municipality featuring green parks, sports venues and fast links." },
-            { name: "Valongo", query: "Valongo, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Connue pour ses collines de quartz et ses sentiers de randonnée aux portes de Porto.", descEn: "Known for quartzite hills and hiking trails right next to Porto." },
-            { name: "Santarém", query: "Santarem, Portugal", regionFr: "Ribatejo", regionEn: "Ribatejo", descFr: "Ville perchée au-dessus de la vallée du Tage, riche en points de vue panoramiques et architecture gothique.", descEn: "City perched above the Tagus valley with sweeping river views and Gothic landmarks." },
-            { name: "Castelo Branco", query: "Castelo Branco, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville de l'est portugais réputée pour le jardin de l'Évêché et ses broderies traditionnelles.", descEn: "Eastern Portuguese city famous for its Bishop's Palace garden and traditional embroidery." },
-            { name: "Viana do Castelo", query: "Viana do Castelo, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville atlantique élégante entre mer et colline de Santa Luzia, célèbre pour son architecture et son folklore.", descEn: "Atlantic port city between the sea and Santa Luzia hill, famed for architecture and traditions." },
-            { name: "Figueira da Foz", query: "Figueira da Foz, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Grande station balnéaire de la côte centrale à l'embouchure du Mondego, prisée pour ses vastes plages.", descEn: "Major central coast resort at the Mondego mouth, known for wide beaches." },
-            { name: "Covilhã", query: "Covilha, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville adossée aux pentes de la Serra da Estrela, point de départ vers les hauts sommets continentaux.", descEn: "City on the slopes of Serra da Estrela, gateway to mainland Portugal's highest peaks." },
-            { name: "Marinha Grande", query: "Marinha Grande, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville entourée de forêts de pins et proche des plages, historiquement liée à l'artisanat du verre.", descEn: "Town surrounded by pine forests near the coast, historically tied to glassmaking." },
-            { name: "Torres Vedras", query: "Torres Vedras, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Ville viticole de l'Ouest entre collines et côtes atlantiques, proche de Santa Cruz.", descEn: "Western wine town between rolling hills and Atlantic beaches near Santa Cruz." },
-            { name: "Loulé", query: "Loule, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville animée de l'Algarve entre littoral et intérieur, connue pour son marché et ses traditions.", descEn: "Lively Algarve town between coast and hills, known for its market and local traditions." },
-            { name: "Olhão", query: "Olhao, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Port de pêche authentique de l'Algarve, célèbre pour son marché couvert et l'accès aux îles d'Armona et Culatra.", descEn: "Authentic Algarve fishing port famous for its market and boats to Armona and Culatra." },
-            { name: "Tavira", query: "Tavira, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville paisible de l'Algarve oriental traversée par le fleuve Gilão, dotée de ponts anciens et d'églises.", descEn: "Peaceful eastern Algarve town along the Gilão River with old bridges and quiet charm." },
-            { name: "Lagos", query: "Lagos, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville historique et balnéaire de l'Algarve, célèbre pour Ponta da Piedade, ses criques et son port.", descEn: "Historic Algarve coastal town famous for Ponta da Piedade, coves and maritime heritage." },
-            { name: "Nazaré", query: "Nazare, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Village côtier mondialement connu pour ses vagues géantes, son belvédère du Sítio et sa plage animée.", descEn: "Coastal town famous worldwide for giant waves, Sítio viewpoint and lively beach." },
-            { name: "Fátima", query: "Fatima, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville du centre du Portugal connue pour sa grande esplanade, sa basilique et son atmosphère de recueillement.", descEn: "Central Portuguese city known for its wide esplanade, basilica and calm atmosphere." },
-            { name: "Sintra", query: "Sintra, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Cité féerique aux palais colorés, châteaux et forêts luxuriantes dans les collines de la Serra de Sintra.", descEn: "Fairy-tale town of colorful palaces, castles and lush hills in the Serra de Sintra." },
-            { name: "Cascais", query: "Cascais, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Élégante station balnéaire sur la côte d'Estoril, avec promenade maritime, plages et falaises de Boca do Inferno.", descEn: "Coastal resort town along the Lisbon coast with seaside paths, beaches and Boca do Inferno." },
-            { name: "Chaves", query: "Chaves, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du nord-est près de la frontière, réputée pour son pont romain sur la Tâmega et ses eaux thermales.", descEn: "Northeastern town near the border known for its Roman bridge over the Tâmega and thermal springs." },
-            { name: "Bragança", query: "Braganca, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville historique du nord-est aux portes de Montesinho, dotée d'une citadelle médiévale et d'un donjon.", descEn: "Historic northeastern city near Montesinho, featuring a medieval castle and keep." },
-            { name: "Albufeira", query: "Albufeira, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Station balnéaire animée de l'Algarve connue pour ses plages de sable doré, falaises et vie nocturne.", descEn: "Lively Algarve beach resort known for golden sand beaches, cliffs and vibrant evenings." },
-            { name: "Silves", query: "Silves, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ancienne capitale de l'Algarve dominée par son château de grès rouge au bord de l'Arade.", descEn: "Former Algarve capital crowned by its red sandstone castle above the Arade River." },
-            { name: "Vila Real de Santo António", query: "Vila Real de Santo Antonio, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville frontalière à l'embouchure du Guadiana face à l'Espagne, au tracé urbain géométrique.", descEn: "Border town at the Guadiana mouth across from Spain with a geometric grid layout." },
-            { name: "Beja", query: "Beja, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville historique du Bas-Alentejo marquée par son donjon élevé et son couvent.", descEn: "Historic Lower Alentejo city known for its tall castle keep and convent." },
-            { name: "Elvas", query: "Elvas, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville fortifiée de l'Alentejo célèbre pour ses remparts étoilés et l'aqueduc d'Amoreira.", descEn: "Fortified Alentejo town famous for star ramparts and the Amoreira aqueduct." },
-            { name: "Portalegre", query: "Portalegre, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville du Haut-Alentejo sur les pentes de la Serra de São Mamede, réputée pour ses demeures et tapisseries.", descEn: "Upper Alentejo town on Serra de São Mamede slopes known for mansions and tapestries." },
-            { name: "Vila Viçosa", query: "Vila Vicosa, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Cité du marbre en Alentejo connue pour son palais ducal et sa grande place.", descEn: "Alentejo marble town famous for its ducal palace and wide central square." },
-            { name: "Monsaraz", query: "Monsaraz, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Village médiéval perché au-dessus du lac d'Alqueva avec ruelles en schiste et vues panoramiques.", descEn: "Medieval hilltop village above Lake Alqueva with schist lanes and wide views." },
-            { name: "Óbidos", query: "Obidos, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Cité médiévale entourée de remparts, maisons blanches fleuries et ruelles pittoresques.", descEn: "Walled medieval town with whitewashed houses, flowers and narrow lanes." },
-            { name: "Peniche", query: "Peniche, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Presqu'île battue par les vents réputée pour le surf et l'accès aux îles Berlengas.", descEn: "Wind-swept peninsula renowned for surfing and boats to the Berlengas islands." },
-            { name: "Caldas da Rainha", query: "Caldas da Rainha, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Ville thermale et artistique de l'Ouest connue pour sa céramique et son parc Dom Carlos I.", descEn: "Western spa and arts town famous for ceramics and Dom Carlos I Park." },
-            { name: "Batalha", query: "Batalha, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Connue pour son monastère gothique et manuélin emblématique du centre du Portugal.", descEn: "Known for its landmark Gothic and Manueline monastery in central Portugal." },
-            { name: "Alcobaça", query: "Alcobaca, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville historique célèbre pour son abbaye cistercienne monumentale et ses vergers.", descEn: "Historic town famous for its monumental Cistercian abbey and orchards." },
-            { name: "Tomar", query: "Tomar, Portugal", regionFr: "Ribatejo", regionEn: "Ribatejo", descFr: "Ville des Templiers dominée par le château et le couvent du Christ au bord du Nabão.", descEn: "Templar city crowned by the Castle and Convent of Christ along the Nabão River." },
-            { name: "Abrantes", query: "Abrantes, Portugal", regionFr: "Ribatejo", regionEn: "Ribatejo", descFr: "Ville dominant la vallée du Tage avec château médiéval et vues sur la campagne.", descEn: "Town overlooking the Tagus valley with a medieval castle and countryside views." },
-            { name: "Guarda", query: "Guarda, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "L'une des villes les plus hautes du Portugal continental, tournée vers la Serra da Estrela.", descEn: "One of mainland Portugal's highest cities, looking toward Serra da Estrela." },
-            { name: "Vila Real", query: "Vila Real, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Porte d'entrée du Haut-Douro connue pour le palais de Mateus et ses gorges.", descEn: "Gateway to the Upper Douro known for Mateus Palace and river gorges." },
-            { name: "Lamego", query: "Lamego, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du Douro réputée pour l'escalier monumental de Nossa Senhora dos Remédios et sa cathédrale.", descEn: "Douro town known for the monumental staircase of Nossa Senhora dos Remédios and cathedral." },
-            { name: "Peso da Régua", query: "Peso da Regua, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Cœur viticole de la vallée du Douro entouré de vignobles en terrasses au bord du fleuve.", descEn: "Wine hub of the Douro Valley surrounded by terraced vineyards along the river." },
-            { name: "Pinhão", query: "Pinhao, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Village emblématique du Douro entouré de quintas et de pentes viticoles spectaculaires.", descEn: "Iconic Douro village surrounded by quintas and dramatic terraced vineyards." },
-            { name: "Amarante", query: "Amarante, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville pittoresque le long de la Tâmega avec son pont en arc et ses façades colorées.", descEn: "Picturesque town along the Tâmega River with its stone arch bridge and colorful facades." },
-            { name: "Barcelos", query: "Barcelos, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du Minho associée au célèbre coq de Barcelos et à son marché traditionnel.", descEn: "Minho town associated with the famous Rooster of Barcelos and traditional market." },
-            { name: "Esposende", query: "Esposende, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville côtière entre l'embouchure du Cávado, les plages et le parc naturel du Littoral Nord.", descEn: "Coastal town between the Cávado mouth, beaches and North Littoral Natural Park." },
-            { name: "Mirandela", query: "Mirandela, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du Trás-os-Montes bordée par le fleuve Tua et réputée pour sa gastronomie locale.", descEn: "Trás-os-Montes town along the Tua River known for regional specialties." },
-            { name: "Macedo de Cavaleiros", query: "Macedo de Cavaleiros, Portugal", regionFr: "Nord", regionEn: "North", descFr: "Ville du nord-est proche du lac et du paysage protégé d'Azibo.", descEn: "Northeastern town near Azibo reservoir and protected landscape." },
-            { name: "Sesimbra", query: "Sesimbra, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Port de pêche et station balnéaire entre les collines d'Arrábida et l'Atlantique.", descEn: "Fishing harbor and seaside town between the Arrábida hills and the Atlantic." },
-            { name: "Palmela", query: "Palmela, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Ville perchée dotée d'un château dominant la péninsule de Setúbal et ses vignobles.", descEn: "Hilltop town with a castle overlooking the Setúbal Peninsula and vineyards." },
-            { name: "Alcochete", query: "Alcochete, Portugal", regionFr: "Péninsule de Setúbal", regionEn: "Setúbal Peninsula", descFr: "Bourg paisible de la rive sud du Tage proche de la réserve naturelle de l'estuaire.", descEn: "Calm south-bank Tagus town near the estuary nature reserve." },
-            { name: "Mafra", query: "Mafra, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Connue pour son immense palais national et sa proximité avec la côte d'Ericeira.", descEn: "Known for its monumental national palace and proximity to the Ericeira coast." },
-            { name: "Ericeira", query: "Ericeira, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Village côtier atlantique mondialement reconnu pour le surf, ses plages et ses ruelles blanches.", descEn: "Atlantic coastal town world-renowned for surfing, beaches and whitewashed streets." },
-            { name: "Oeiras", query: "Oeiras, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Ville côtière entre Lisbonne et Cascais dotée d'une promenade maritime, de forts et de parcs.", descEn: "Coastal town between Lisbon and Cascais with seaside promenades, forts and parks." },
-            { name: "Estoril", query: "Estoril, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Station balnéaire historique de la côte de Lisbonne avec jardin, plage et promenade.", descEn: "Historic resort town on the Lisbon coast with gardens, beach and promenade." },
-            { name: "Câmara de Lobos", query: "Camara de Lobos, Madeira, Portugal", regionFr: "Madère", regionEn: "Madeira", descFr: "Port de pêche coloré de Madère célèbre pour ses barques traditionnelles et ses falaises.", descEn: "Colorful Madeira fishing harbor famous for traditional boats and cliffs." },
-            { name: "Machico", query: "Machico, Madeira, Portugal", regionFr: "Madère", regionEn: "Madeira", descFr: "Ville côtière de l'est de Madère connue pour sa baie et sa plage de sable doré.", descEn: "Eastern Madeira coastal town known for its bay and golden sand beach." },
-            { name: "Ponta Delgada", query: "Ponta Delgada, Azores, Portugal", regionFr: "Açores", regionEn: "Azores", descFr: "Principale ville de l'île de São Miguel aux Açores, entourée de paysages volcaniques et océaniques.", descEn: "Main city on São Miguel in the Azores, surrounded by volcanic and ocean scenery." },
-            { name: "Angra do Heroísmo", query: "Angra do Heroismo, Azores, Portugal", regionFr: "Açores", regionEn: "Azores", descFr: "Ville historique des Açores sur l'île de Terceira, au centre coloré et port maritime.", descEn: "Historic Azorean city on Terceira Island with a colorful center and harbor." },
-            { name: "Horta", query: "Horta, Azores, Portugal", regionFr: "Açores", regionEn: "Azores", descFr: "Port de plaisance emblématique de l'île de Faial aux Açores, étape transatlantique.", descEn: "Iconic marina town on Faial Island in the Azores, a classic Atlantic stop." },
-            { name: "Sines", query: "Sines, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville côtière de l'Alentejo sur la route du Vicentin, marquée par son château et son port.", descEn: "Alentejo coastal town along the Vicentine coast with a castle and harbor." },
-            { name: "Vila Nova de Milfontes", query: "Vila Nova de Milfontes, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Village côtier de l'Alentejo à l'embouchure du Mira, entouré de plages et de sentiers.", descEn: "Alentejo coastal village at the Mira mouth surrounded by beaches and trails." },
-            { name: "Aljezur", query: "Aljezur, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville de la côte ouest de l'Algarve proche de plages sauvages et de sentiers côtiers.", descEn: "Western Algarve town near wild surf beaches and coastal trails." },
-            { name: "Sagres", query: "Sagres, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Pointe sud-ouest spectaculaire de l'Algarve avec forteresse et falaises face à l'Atlantique.", descEn: "Dramatic southwestern tip of the Algarve with a fortress and Atlantic cliffs." }
+            { name: "Évora", query: "Evora, Portugal", regionFr: "Alentejo", regionEn: "Alentejo", descFr: "Ville d'art de l'Alentejo au riche patrimoine romain, médiéval et Renaissance.", descEn: "Alentejo heritage city rich in Roman, medieval and Renaissance landmarks." },
+            { name: "Aveiro", query: "Aveiro, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Surnommée la Venise du Portugal pour ses canaux, bateaux moliceiros et salines.", descEn: "Known as the Venice of Portugal for its canals, colorful moliceiro boats and salt flats." },
+            { name: "Faro", query: "Faro, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Capitale de l'Algarve, porte d'entrée vers le parc naturel de Ria Formosa.", descEn: "Capital of the Algarve and gateway to the Ria Formosa lagoon." },
+            { name: "Nazaré", query: "Nazare, Portugal", regionFr: "Ouest", regionEn: "West", descFr: "Village côtier mondialement connu pour ses vagues géantes et le belvédère du Sítio.", descEn: "Coastal town famous worldwide for giant waves and Sítio viewpoint." },
+            { name: "Fátima", query: "Fatima, Portugal", regionFr: "Centre", regionEn: "Central", descFr: "Ville du centre du Portugal connue pour sa grande esplanade et sa basilique.", descEn: "Central Portuguese city known for its wide esplanade and basilica." },
+            { name: "Sintra", query: "Sintra, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Cité féerique aux palais colorés et forêts luxuriantes dans les collines.", descEn: "Fairy-tale town of colorful palaces and lush hills." },
+            { name: "Cascais", query: "Cascais, Portugal", regionFr: "Lisbonne", regionEn: "Lisbon", descFr: "Élégante station balnéaire sur la côte d'Estoril avec promenade maritime.", descEn: "Coastal resort town along the Lisbon coast with seaside paths." },
+            { name: "Lagos", query: "Lagos, Portugal", regionFr: "Algarve", regionEn: "Algarve", descFr: "Ville historique et balnéaire célèbre pour Ponta da Piedade et ses criques.", descEn: "Historic Algarve coastal town famous for Ponta da Piedade and coves." },
+            { name: "Ponta Delgada", query: "Ponta Delgada, Azores, Portugal", regionFr: "Açores", regionEn: "Azores", descFr: "Principale ville de l'île de São Miguel aux Açores, entourée de paysages volcaniques.", descEn: "Main city on São Miguel in the Azores, surrounded by volcanic scenery." }
         ];
 
         const SIM_PLANS = {
             fr: {
-                weekend: "<strong>Week-end détente (3 jours) :</strong><br>• <strong>Jour 1 :</strong> Lisbonne (Alfama, tramway 28, miradouros).<br>• <strong>Jour 2 :</strong> Sintra (palais) & Cascais (bord de mer).<br>• <strong>Jour 3 :</strong> Belém (Pastéis de Nata) & détente sur les quais du Tage.",
-                roadtrip: "<strong>Road-trip côte & vagues (6 jours) :</strong><br>• <strong>Jours 1-2 :</strong> Lisbonne & Cascais.<br>• <strong>Jours 3-4 :</strong> Nazaré (belvédère du Sítio & vagues géantes) et Aveiro.<br>• <strong>Jours 5-6 :</strong> Algarve (Lagos, Benagil, Faro).",
-                culture: "<strong>Culture & patrimoine (5 jours) :</strong><br>• <strong>Jours 1-2 :</strong> Lisbonne & Sintra.<br>• <strong>Jour 3 :</strong> Fátima & Coimbra (université historique).<br>• <strong>Jours 4-5 :</strong> Porto (pont Dom Luís I, azulejos, Gaia) & Guimarães."
+                weekend: "<strong>Week-end détente (3 jours) :</strong><br>• <strong>Jour 1 :</strong> Lisbonne (Alfama, tramway 28, miradouros).<br>• <strong>Jour 2 :</strong> Sintra (palais) &amp; Cascais (bord de mer).<br>• <strong>Jour 3 :</strong> Belém (Pastéis de Nata) &amp; détente sur les quais du Tage.",
+                roadtrip: "<strong>Road-trip côte &amp; vagues (6 jours) :</strong><br>• <strong>Jours 1-2 :</strong> Lisbonne &amp; Cascais.<br>• <strong>Jours 3-4 :</strong> Nazaré (belvédère du Sítio &amp; vagues géantes) et Aveiro.<br>• <strong>Jours 5-6 :</strong> Algarve (Lagos, Benagil, Faro).",
+                culture: "<strong>Culture &amp; patrimoine (5 jours) :</strong><br>• <strong>Jours 1-2 :</strong> Lisbonne &amp; Sintra.<br>• <strong>Jour 3 :</strong> Fátima &amp; Coimbra (université historique).<br>• <strong>Jours 4-5 :</strong> Porto (pont Dom Luís I, azulejos, Gaia)."
             },
             en: {
-                weekend: "<strong>Relaxing weekend (3 days):</strong><br>• <strong>Day 1:</strong> Lisbon (Alfama, Tram 28, miradouros).<br>• <strong>Day 2:</strong> Sintra (palaces) & Cascais (coastline).<br>• <strong>Day 3:</strong> Belém (Pastéis de Nata) & Tagus riverfront.",
-                roadtrip: "<strong>Coast & waves road trip (6 days):</strong><br>• <strong>Days 1-2:</strong> Lisbon & Cascais.<br>• <strong>Days 3-4:</strong> Nazaré (Sítio viewpoint & giant waves) and Aveiro.<br>• <strong>Days 5-6:</strong> Algarve (Lagos, Benagil, Faro).",
-                culture: "<strong>Culture & heritage (5 days):</strong><br>• <strong>Days 1-2:</strong> Lisbon & Sintra.<br>• <strong>Day 3:</strong> Fátima & Coimbra (historic university).<br>• <strong>Days 4-5:</strong> Porto (Dom Luís I Bridge, azulejos, Gaia) & Guimarães."
+                weekend: "<strong>Relaxing weekend (3 days):</strong><br>• <strong>Day 1:</strong> Lisbon (Alfama, Tram 28, miradouros).<br>• <strong>Day 2:</strong> Sintra (palaces) &amp; Cascais (coastline).<br>• <strong>Day 3:</strong> Belém (Pastéis de Nata) &amp; Tagus riverfront.",
+                roadtrip: "<strong>Coast &amp; waves road trip (6 days):</strong><br>• <strong>Days 1-2:</strong> Lisbon &amp; Cascais.<br>• <strong>Days 3-4:</strong> Nazaré (Sítio viewpoint &amp; giant waves) and Aveiro.<br>• <strong>Days 5-6:</strong> Algarve (Lagos, Benagil, Faro).",
+                culture: "<strong>Culture &amp; heritage (5 days):</strong><br>• <strong>Days 1-2:</strong> Lisbon &amp; Sintra.<br>• <strong>Day 3:</strong> Fátima &amp; Coimbra (historic university).<br>• <strong>Days 4-5:</strong> Porto (Dom Luís I Bridge, azulejos, Gaia)."
             }
         };
 
@@ -1073,7 +672,7 @@
         const UI_TEXT = {
             fr: {
                 pageTitle: "Découvrez le Portugal - Voyage & Évasion",
-                navDest: "Destinations", navMap: "Carte", navSim: "Itinéraires", navFood: "Gastronomie", navAirline: "Vols", navReview: "Avis",
+                navDest: "Destinations", navMap: "Carte", navSim: "Itinéraires", navFood: "Gastronomie", navAirline: "Vols", navHelp: "Centre d'aide",
                 authOpenBtn: "Connexion", openMaintBtn: "🛠️ Maintenance", openFavsBtn: "⭐ Favoris", openHelpBtn: "💬 Centre d'aide", logoutBtn: "Déconnexion",
                 authModalTitle: "Connexion", authLoginSub: "Entre ton nom d'utilisateur (3 caractères min.) et ton mot de passe.",
                 loginUsernamePlaceholder: "Nom d'utilisateur", loginPasswordPlaceholder: "Mot de passe", loginSubmitBtn: "Se connecter",
@@ -1096,12 +695,12 @@
                 regCharterPrefix: "J'accepte la", openCharterBtn: "Charte d'utilisation",
                 registerSubmitBtn: "Valider et créer le compte", backToLoginBtn: "J'ai déjà un compte",
                 charterTitle: "📜 Charte d'utilisation", closeCharterBtn: "Fermer",
-                charterBody: "<p><strong>1. Objet du site :</strong> Ce site est un projet de présentation dédié au tourisme au Portugal.</p><p><strong>2. Sécurité :</strong> Les mots de passe sont hachés localement et jamais stockés en clair. N'utilise pas un mot de passe personnel important.</p><p><strong>3. Stockage :</strong> Ton compte et tes favoris sont enregistrés dans le navigateur (<code>localStorage</code>) pour rester disponibles après actualisation.</p><p><strong>4. Assistant IA :</strong> L'assistant reste centré sur le Portugal et le voyage. Utilise-le de façon respectueuse.</p>",
+                charterBody: "<p><strong>1. Objet du site :</strong> Ce site est un projet de présentation dédié au tourisme au Portugal.</p><p><strong>2. Sécurité :</strong> Les mots de passe sont hachés localement et jamais stockés en clair.</p><p><strong>3. Stockage :</strong> Ton compte, tes messages du Centre d'aide et tes favoris sont enregistrés dans le navigateur (<code>localStorage</code>).</p>",
                 cookieTitle: "🍪 Gestion des cookies",
                 cookieDesc: "Choisis tes préférences pour continuer la visite du site. Ce choix t'est demandé à chaque actualisation.",
                 cookieAcceptAllBtn: "Tout accepter", cookieEssentialBtn: "Cookies essentiels uniquement",
                 favsTitle: "⭐ Mes favoris", closeFavsBtn: "Fermer",
-                favsEmpty: "Aucun favori pour le moment. Clique sur « Favoris » sur une ville ou une réponse de l'IA.",
+                favsEmpty: "Aucun favori pour le moment.",
                 favBtnAdd: "☆ Favoris", favBtnSaved: "★ Favori", favCityLabel: "Ville", favAiLabel: "Échange IA", favRemove: "Retirer",
                 helpTitle: "💬 Centre d'aide", closeHelpBtn: "Fermer", helpPlaceholder: "Écrire un message d'aide...",
                 errFillFields: "Merci de remplir tous les champs.",
@@ -1112,7 +711,7 @@
                 errUserNotFound: "Nom d'utilisateur introuvable.",
                 errInvalidLogin: "Nom d'utilisateur ou mot de passe incorrect.",
                 errMaintBlocked: "Connexion bloquée : le site est en maintenance.",
-                createdMustLogin: "Compte créé ! Connecte-toi maintenant avec ton identifiant et ton mot de passe.",
+                createdMustLogin: "Compte créé ! Connecte-toi maintenant.",
                 passwordResetOk: "Mot de passe mis à jour ! Tu peux maintenant te connecter.",
                 firewallTitle: "Vérification de sécurité en cours",
                 firewallDesc: "Ce site utilise un module de protection local pour vérifier la session avant d'ouvrir l'expérience de voyage et l'assistant IA.",
@@ -1128,14 +727,14 @@
                 card2Title: "L'Algarve et ses criques secrètes", card2Text: "Au sud du pays, profitez des plages de sable fin bordées de falaises ocres spectaculaires et d'une eau cristalline idéale pour la baignade.",
                 card3Title: "Porto et la vallée du Douro", card3Text: "Traversez l'imposant pont Dom Luís I, admirez les façades recouvertes d'azulejos et explorez les célèbres caves de Vila Nova de Gaia.",
                 card4Title: "Fátima, haut lieu de recueillement", card4Text: "Au cœur du Portugal, découvrez la grande esplanade de Fátima, sa basilique et l'atmosphère paisible d'une étape incontournable entre Lisbonne et Porto.",
-                mapSectionTitle: "🗺️ Carte interactive & 90 villes du Portugal",
+                mapSectionTitle: "🗺️ Carte interactive & villes du Portugal",
                 allRegions: "Toutes les régions", citySearchPlaceholder: "Rechercher une ville...",
                 cityRegionPrefix: "Région : ", cityQuickLabel: "Accès rapide :",
                 simTitle: "🧭 Simulateur d'itinéraire rapide",
                 shareSimBtn: "📋 Partager l'itinéraire", sharedSimBtn: "✓ Itinéraire copié",
                 simBtnWeekend: "Week-end détente", simBtnRoadtrip: "Road-trip côte & vagues", simBtnCulture: "Culture & patrimoine",
                 foodTitle: "🥧 Une gastronomie généreuse",
-                foodText: "Impossible de visiter le Portugal sans goûter aux célèbres <strong>Pastéis de Nata</strong> encore tièdes saupoudrés de cannelle, au <em>bacalhau</em> grillé et fraîchement pêché ou encore à la fameuse <em>Francesinha</em> de Porto.",
+                foodText: "Impossible de visiter le Portugal sans goûter aux célèbres <strong>Pastéis de Nata</strong> encore tièdes saupoudrés de cannelle, au <em>bacalhau</em> grillé ou encore à la fameuse <em>Francesinha</em> de Porto.",
                 airlineTitle: "✈️ Compagnie aérienne : TAP Air Portugal",
                 airlineText: "Rejoignez facilement Lisbonne, Porto, Faro ou Madère grâce à TAP Air Portugal et consultez les disponibilités directement sur le site officiel.",
                 tapBtn: "✈️ Réserver votre vol avec TAP Air Portugal (flytap.com)",
@@ -1146,19 +745,19 @@
                 backToTop: "↑ Haut de page", launcherLabel: "Assistant IA Portugal",
                 aiSidebarTitle: "Page IA dediée au tourisme au Portugal", aiStatusText: "Pare-feu actif · Assistant hybride prêt",
                 clearChatTitle: "Effacer la conversation", scoreLabel: "🎯 Score :",
-                welcomeMsg: "Olá ! 👋 Bienvenue sur l'assistant intégré de la page sur le Portugal créée par <strong>Côme Le Nail</strong>.<br><br>Je peux répondre à vos questions, générer des <strong>itinéraires</strong>, générer un <strong>quiz</strong> à la volée, donner la <strong>météo en direct</strong> ou vous donner des infos sur <strong>Lisbonne, Porto, l'Algarve, Fátima, Nazaré</strong> et la <strong>gastronomie</strong>.",
+                welcomeMsg: "Olá ! 👋 Bienvenue sur l'assistant intégré de la page sur le Portugal créée par <strong>Côme Le Nail</strong>.",
                 chip1: "🗺️ Itinéraire 6j", chip2: "🌤️ Météo live", chip3: "🕊️ Fátima", chip4: "🎯 Quiz", chip5: "🗣️ Portugais",
                 placeholder: "Posez votre question...", sendBtn: "Envoyer",
                 copyBtn: "📋 Copier", copiedBtn: "✓ Copié", readBtn: "🔊 Lire", stopReadBtn: "⏹️ Stop",
                 quizOk: "✓ Bonne", quizKo: "✗ Ratée",
                 typing: "Traitement de la requête...", rateLimit: "🛡️ Pare-feu IA : ralentissez un instant.", tooLong: "🛡️ Pare-feu IA : message trop long (800 caractères max).",
                 seeAnswer: "Voir la réponse", metaLocal: "🧠 Moteur intégré", metaWeb: "⚡ Moteur intégré + Web live", metaQuiz: "🎯 Quiz généré", metaGemini: "✨ Gemini 3.5 Flash-Lite",
-                greetingReply: "Olá ! 👋 Je suis prêt à vous aider sur le Portugal : itinéraire, météo en direct, quiz généré, vocabulaire portugais, Lisbonne, Porto, l'Algarve, Fátima ou Nazaré.",
+                greetingReply: "Olá ! 👋 Je suis prêt à vous aider sur le Portugal : itinéraire, météo en direct, quiz généré, Lisbonne, Porto ou l'Algarve.",
                 fallbackHelp: "🧭 Je peux vous proposer un <strong>itinéraire</strong>, la <strong>météo en direct</strong>, un <strong>quiz généré</strong> ou des infos sur le Portugal."
             },
             en: {
-                pageTitle: "Site touristique pour le Portugal - Travel & Escape",
-                navDest: "Destinations", navMap: "Map", navSim: "Itineraries", navFood: "Food", navAirline: "Flights", navReview: "Reviews",
+                pageTitle: "Explore Portugal - Travel & Escape",
+                navDest: "Destinations", navMap: "Map", navSim: "Itineraries", navFood: "Food", navAirline: "Flights", navHelp: "Help Center",
                 authOpenBtn: "Log in", openMaintBtn: "🛠️ Maintenance", openFavsBtn: "⭐ Favorites", openHelpBtn: "💬 Help Center", logoutBtn: "Log out",
                 authModalTitle: "Log in", authLoginSub: "Enter your username (3+ chars) and password.",
                 loginUsernamePlaceholder: "Username", loginPasswordPlaceholder: "Password", loginSubmitBtn: "Log in",
@@ -1181,12 +780,12 @@
                 regCharterPrefix: "I accept the", openCharterBtn: "Terms of Use",
                 registerSubmitBtn: "Create account", backToLoginBtn: "I already have an account",
                 charterTitle: "📜 Terms of Use", closeCharterBtn: "Close",
-                charterBody: "<p><strong>1. Purpose:</strong> This site is a showcase project dedicated to tourism in Portugal.</p><p><strong>2. Security:</strong> Passwords are hashed locally and never stored in plain text. Do not reuse an important personal password.</p><p><strong>3. Storage:</strong> Your account and favorites are saved in your browser (<code>localStorage</code>) across refreshes.</p><p><strong>4. AI Assistant:</strong> Keep messages respectful and focused on Portugal and travel.</p>",
+                charterBody: "<p><strong>1. Purpose:</strong> This site is a showcase project dedicated to tourism in Portugal.</p><p><strong>2. Security:</strong> Passwords are hashed locally and never stored in plain text.</p><p><strong>3. Storage:</strong> Your account, Help Center messages and favorites are saved in your browser (<code>localStorage</code>).</p>",
                 cookieTitle: "🍪 Cookie Preferences",
                 cookieDesc: "Choose your preferences to continue browsing. You are asked again on every page refresh.",
                 cookieAcceptAllBtn: "Accept all", cookieEssentialBtn: "Essential cookies only",
                 favsTitle: "⭐ My Favorites", closeFavsBtn: "Close",
-                favsEmpty: "No favorites yet. Click “Favorites” on a city or an AI reply.",
+                favsEmpty: "No favorites yet.",
                 favBtnAdd: "☆ Favorite", favBtnSaved: "★ Saved", favCityLabel: "City", favAiLabel: "AI Chat", favRemove: "Remove",
                 helpTitle: "💬 Help Center", closeHelpBtn: "Close", helpPlaceholder: "Write a help message...",
                 errFillFields: "Please fill in all fields.",
@@ -1197,7 +796,7 @@
                 errUserNotFound: "Username not found.",
                 errInvalidLogin: "Invalid username or password.",
                 errMaintBlocked: "Login blocked: the site is currently in maintenance.",
-                createdMustLogin: "Account created! Now log in with your username and password.",
+                createdMustLogin: "Account created! Now log in.",
                 passwordResetOk: "Password updated! You can now log in.",
                 firewallTitle: "Security check in progress",
                 firewallDesc: "This site uses a local protection screen to check your session before opening the travel showcase and AI assistant.",
@@ -1208,46 +807,63 @@
                 heroTitle: "Explore Portugal",
                 heroSubtitle: "Between golden cliffs, historic alleys and sunny gastronomy, let yourself be won over by the authentic charm of the Iberian Peninsula.",
                 introTitle: "Why choose Portugal?",
-                introText: "With over 300 days of sunshine a year, warm hospitality and breathtaking landscapes, Portugal is a compelling destination roughly 1,585 km by air from London.",
+                introText: "With over 300 days of sunshine a year, warm hospitality and breathtaking landscapes, Portugal is a compelling destination.",
                 card1Title: "Lisbon, city of seven hills", card1Text: "Ride the iconic Tram 28, wander through Alfama's alleys to the sound of Fado and take in views from scenic miradouros.",
                 card2Title: "The Algarve & hidden coves", card2Text: "In the south, enjoy sandy beaches framed by dramatic ochre cliffs and clear water ideal for swimming.",
                 card3Title: "Porto & the Douro Valley", card3Text: "Cross the Dom Luís I Bridge, admire azulejo-tiled facades and explore the cellars of Vila Nova de Gaia.",
-                card4Title: "Fátima, place of reflection", card4Text: "In central Portugal, discover Fátima's wide esplanade, its basilica and the calm atmosphere of a key stop between Lisbon and Porto.",
-                mapSectionTitle: "🗺️ Interactive Map & 90 Portuguese Cities",
+                card4Title: "Fátima, place of reflection", card4Text: "In central Portugal, discover Fátima's wide esplanade, its basilica and the calm atmosphere of a key stop.",
+                mapSectionTitle: "🗺️ Interactive Map & Portuguese Cities",
                 allRegions: "All regions", citySearchPlaceholder: "Search a city...",
                 cityRegionPrefix: "Region: ", cityQuickLabel: "Quick jump:",
                 simTitle: "🧭 Quick itinerary simulator",
                 shareSimBtn: "📋 Share itinerary", sharedSimBtn: "✓ Itinerary copied",
                 simBtnWeekend: "Relaxing weekend", simBtnRoadtrip: "Coast & waves road trip", simBtnCulture: "Culture & heritage",
                 foodTitle: "🥧 Generous gastronomy",
-                foodText: "You can't visit Portugal without tasting warm <strong>Pastéis de Nata</strong> dusted with cinnamon, grilled <em>bacalhau</em> or Porto's famous <em>Francesinha</em>.",
+                foodText: "You can't visit Portugal without tasting warm <strong>Pastéis de Nata</strong> dusted with cinnamon, grilled <em>bacalhau</em> or Porto's <em>Francesinha</em>.",
                 airlineTitle: "✈️ Airline: TAP Air Portugal",
                 airlineText: "Reach Lisbon, Porto, Faro or Madeira with TAP Air Portugal and check schedules directly on the official website.",
                 tapBtn: "✈️ Book your flight with TAP Air Portugal (flytap.com)",
-                reviewText: "“An unforgettable trip! We flew with TAP Air Portugal to Lisbon. Between tram rides, friendly locals, sunsets over the Algarve and warm Pastéis de Nata every morning, everything was great. 100% recommended!”",
+                reviewText: "“An unforgettable trip! We flew with TAP Air Portugal to Lisbon. Between tram rides, friendly locals, sunsets over the Algarve and warm Pastéis de Nata every morning, everything was great.”",
                 reviewAuthor: "— Camille M., traveled to Lisbon & Faro",
                 footerLine1: "Promotional page dedicated to tourism in Portugal.",
                 footerLine2: "This page was created by Côme Le nail. <a href=\"mailto:lenailcome@gmail.com\">Contact me by email</a>",
                 backToTop: "↑ Top of page", launcherLabel: "Portugal AI Assistant",
-                aiSidebarTitle: "Portugal AI Studio · Contest", aiStatusText: "Firewall active · Hybrid assistant ready",
+                aiSidebarTitle: "Portugal AI Studio", aiStatusText: "Firewall active · Hybrid assistant ready",
                 clearChatTitle: "Clear conversation", scoreLabel: "🎯 Score:",
-                welcomeMsg: "Olá ! 👋 Welcome to the built-in assistant for the Portugal showcase created by <strong>Côme Le Nail</strong>.<br><br>I can answer your questions, generate <strong>itineraries</strong>, generate a <strong>quiz</strong> on the fly, share <strong>live weather</strong> or cover <strong>Lisbon, Porto, the Algarve, Fátima, Nazaré</strong> and <strong>food</strong>.",
+                welcomeMsg: "Olá ! 👋 Welcome to the built-in assistant for the Portugal showcase created by <strong>Côme Le Nail</strong>.",
                 chip1: "🗺️ 6-day itinerary", chip2: "🌤️ Live weather", chip3: "🕊️ Fátima", chip4: "🎯 Quiz", chip5: "🗣️ Portuguese",
                 placeholder: "Ask your question...", sendBtn: "Send",
                 copyBtn: "📋 Copy", copiedBtn: "✓ Copied", readBtn: "🔊 Read", stopReadBtn: "⏹️ Stop",
                 quizOk: "✓ Correct", quizKo: "✗ Missed",
                 typing: "Processing request...", rateLimit: "🛡️ AI Firewall: please slow down for a moment.", tooLong: "🛡️ AI Firewall: message is too long (800 characters max).",
                 seeAnswer: "Show answer", metaLocal: "🧠 Built-in engine", metaWeb: "⚡ Built-in engine + Live web", metaQuiz: "🎯 Generated quiz", metaGemini: "✨ Gemini 3.5 Flash-Lite",
-                greetingReply: "Olá ! 👋 Ready to help you with Portugal: itineraries, live weather, generated quizzes, basic Portuguese phrases, Lisbon, Porto, the Algarve, Fátima or Nazaré.",
+                greetingReply: "Olá ! 👋 Ready to help you with Portugal: itineraries, live weather, generated quizzes, Lisbon, Porto or the Algarve.",
                 fallbackHelp: "🧭 I can suggest an <strong>itinerary</strong>, <strong>live weather</strong>, a <strong>generated quiz</strong> or info about Portugal."
             }
         };
 
         function t(key) { return UI_TEXT[currentLang][key] || UI_TEXT.fr[key] || ""; }
         function isAdminUser(user) { return Boolean(user && user.username && user.username.toLowerCase() === ADMIN_USERNAME.toLowerCase()); }
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function notifyMaintenanceChange() {
+            try {
+                if (maintChannel) {
+                    maintChannel.postMessage({ type: "MAINT_UPDATE", state: maintState });
+                }
+            } catch (_) {}
+        }
 
         function saveMaintenanceState() {
             try { localStorage.setItem(STORAGE_MAINT_KEY, JSON.stringify(maintState)); } catch (_) {}
+            notifyMaintenanceChange();
+            syncMaintenanceUI();
         }
 
         function loadMaintenanceState() {
@@ -1259,6 +875,8 @@
                         active: Boolean(parsed.active),
                         endAt: Number(parsed.endAt) || 0
                     };
+                } else {
+                    maintState = { active: false, endAt: 0 };
                 }
             } catch (_) { maintState = { active: false, endAt: 0 }; }
         }
@@ -1313,8 +931,12 @@
 
         function startMaintenanceTimer() {
             if (maintTimerId) clearInterval(maintTimerId);
+            loadMaintenanceState();
             syncMaintenanceUI();
-            maintTimerId = setInterval(syncMaintenanceUI, 500);
+            maintTimerId = setInterval(() => {
+                loadMaintenanceState();
+                syncMaintenanceUI();
+            }, 300);
         }
 
         function openMaintenanceModal() {
@@ -1334,7 +956,6 @@
             if (!sec || sec < 1) return;
             maintState = { active: false, endAt: Date.now() + sec * 1000 };
             saveMaintenanceState();
-            syncMaintenanceUI();
         }
 
         function enableMaintenanceNow() {
@@ -1342,7 +963,6 @@
             maintState = { active: true, endAt: 0 };
             saveMaintenanceState();
             closeMaintenanceModal();
-            syncMaintenanceUI();
         }
 
         function disableMaintenanceNow() {
@@ -1350,7 +970,6 @@
             maintState = { active: false, endAt: 0 };
             saveMaintenanceState();
             closeMaintenanceModal();
-            syncMaintenanceUI();
         }
 
         async function hashPassword(plain) {
@@ -1370,6 +989,8 @@
                 const activeUsername = localStorage.getItem(STORAGE_SESSION_KEY);
                 if (activeUsername) {
                     activeUser = registeredAccounts.find(u => u.username.toLowerCase() === activeUsername.toLowerCase()) || null;
+                } else {
+                    activeUser = null;
                 }
                 const rawHelp = localStorage.getItem(STORAGE_HELP_KEY);
                 helpMessages = rawHelp ? JSON.parse(rawHelp) : [];
@@ -1508,7 +1129,7 @@
                     row.className = "fav-item";
                     const txt = document.createElement("div");
                     txt.className = "fav-item-text";
-                    txt.innerHTML = `<strong>${t("favCityLabel")} :</strong> ${cityName}`;
+                    txt.innerHTML = `<strong>${t("favCityLabel")} :</strong> ${escapeHtml(cityName)}`;
                     txt.onclick = () => {
                         selectCityByName(cityName);
                         closeFavoritesModal();
@@ -1544,6 +1165,7 @@
 
         function renderHelpAndAdmin() {
             const box = document.getElementById("helpChatBox");
+            if (!box || !activeUser) return;
             box.innerHTML = "";
             const visibleMsgs = isAdminUser(activeUser)
                 ? helpMessages
@@ -1555,10 +1177,11 @@
                 visibleMsgs.forEach(m => {
                     const div = document.createElement("div");
                     div.className = "help-bubble";
-                    div.innerHTML = `<strong>${m.senderName} (@${m.owner}) :</strong> ${m.text}`;
+                    div.innerHTML = `<strong>${escapeHtml(m.senderName)} (@${escapeHtml(m.owner)}) :</strong> ${escapeHtml(m.text)}`;
                     box.appendChild(div);
                 });
             }
+            box.scrollTop = box.scrollHeight;
 
             const adminBox = document.getElementById("adminPrivilegesBox");
             if (isAdminUser(activeUser)) {
@@ -1567,7 +1190,7 @@
                     `• <strong>Comptes créés :</strong> ${registeredAccounts.length}<br>• <strong>Villes consultées (session) :</strong> ${citiesViewedCount}<br>• <strong>Score quiz :</strong> ${quizScore}/${quizTotal}`;
                 const sessEl = document.getElementById("adminSessionsList");
                 sessEl.innerHTML = registeredAccounts.length
-                    ? registeredAccounts.map(u => `<div>• <strong>${u.firstName} ${u.lastName}</strong> (@${u.username})</div>`).join("")
+                    ? registeredAccounts.map(u => `<div>• <strong>${escapeHtml(u.firstName)} ${escapeHtml(u.lastName)}</strong> (@${escapeHtml(u.username)})</div>`).join("")
                     : "<div>Aucun compte enregistré.</div>";
             } else {
                 adminBox.style.display = "none";
@@ -1577,6 +1200,7 @@
         function openHelpModal() {
             document.getElementById("accountMenu")?.classList.remove("open");
             if (!activeUser) { openAuthModal("login"); return; }
+            loadAccountsLocal();
             renderHelpAndAdmin();
             document.getElementById("helpModal").classList.add("open");
         }
@@ -1588,11 +1212,12 @@
             const input = document.getElementById("helpInput");
             const text = input.value.trim();
             if (!text) return;
+            loadAccountsLocal();
             helpMessages.push({
                 owner: activeUser.username,
                 senderName: `${activeUser.firstName} ${activeUser.lastName}`,
                 target: ADMIN_USERNAME,
-                text: text.replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                text
             });
             saveHelpMessages();
             input.value = "";
@@ -1646,6 +1271,7 @@
         }
 
         async function registerAccount() {
+            loadMaintenanceState();
             if (maintState.active) {
                 document.getElementById("authMsgRegister").textContent = t("errMaintBlocked");
                 return;
@@ -1681,6 +1307,7 @@
         }
 
         async function loginWithCredentials() {
+            loadMaintenanceState();
             const username = document.getElementById("loginUsernameInput").value.trim();
             const password = document.getElementById("loginPasswordInput").value;
             const msgEl = document.getElementById("authMsgLogin");
@@ -1831,7 +1458,7 @@
             document.title = t("pageTitle");
             syncLangButtons();
             [
-                "navDest","navMap","navSim","navFood","navAirline","navReview","authOpenBtn","openMaintBtn","openFavsBtn","openHelpBtn","logoutBtn",
+                "navDest","navMap","navSim","navFood","navAirline","navHelp","authOpenBtn","openMaintBtn","openFavsBtn","openHelpBtn","logoutBtn",
                 "authModalTitle","authLoginSub","loginSubmitBtn","switchToResetBtn","switchToRegisterBtn","browseWithoutLoginBtn",
                 "resetTitle","resetSub","resetRuleHint","resetSubmitBtn","backFromResetBtn",
                 "registerTitle","registerSub","userRuleHint","passRuleHint","regCookiesLabel","regCharterPrefix","openCharterBtn",
@@ -1897,6 +1524,23 @@
             }
         });
 
+        window.addEventListener("storage", (event) => {
+            if (!event.key || event.key === STORAGE_MAINT_KEY) {
+                loadMaintenanceState();
+                syncMaintenanceUI();
+            } else if (event.key === STORAGE_BROADCAST_KEY) {
+                applyBroadcastBanner();
+            } else if (event.key === STORAGE_ACCOUNTS_KEY || event.key === STORAGE_SESSION_KEY) {
+                loadAccountsLocal();
+                updateAccountUI();
+            } else if (event.key === STORAGE_HELP_KEY) {
+                loadAccountsLocal();
+                if (document.getElementById("helpModal")?.classList.contains("open")) {
+                    renderHelpAndAdmin();
+                }
+            }
+        });
+
         window.addEventListener("DOMContentLoaded", () => {
             loadAccountsLocal();
             loadMaintenanceState();
@@ -1920,6 +1564,8 @@
 
         function enterProtectedSite() {
             if (document.getElementById("firewallEnterBtn").disabled) return;
+            loadMaintenanceState();
+            syncMaintenanceUI();
             document.getElementById("firewallOverlay").classList.add("hidden");
             if (!cookieChoice) {
                 document.body.classList.add("cookie-locked");
@@ -1945,20 +1591,9 @@
         function generateProceduralQuizHtml() {
             quizCounter += 1;
             const cityA = PORTUGAL_CITIES[Math.floor(Math.random() * PORTUGAL_CITIES.length)];
-            let cityB = PORTUGAL_CITIES[Math.floor(Math.random() * PORTUGAL_CITIES.length)];
-            if (cityB.name === cityA.name) cityB = PORTUGAL_CITIES[(PORTUGAL_CITIES.indexOf(cityA) + 1) % PORTUGAL_CITIES.length];
-
-            const mode = quizCounter % 2;
-            if (currentLang === "en") {
-                if (mode === 1) {
-                    return `🎯 <strong>Generated Quiz #${quizCounter}:</strong> Which region of Portugal is <strong>${cityA.name}</strong> located in?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.regionEn}</strong> — ${cityA.descEn}</div></details>`;
-                }
-                return `🎯 <strong>Generated Quiz #${quizCounter}:</strong> Between <strong>${cityA.name}</strong> (${cityA.regionEn}) and <strong>${cityB.name}</strong> (${cityB.regionEn}), where can you find <em>${cityA.name}</em>?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.name}</strong> is in <strong>${cityA.regionEn}</strong>.</div></details>`;
-            }
-            if (mode === 1) {
-                return `🎯 <strong>Quiz généré #${quizCounter} :</strong> Dans quelle région du Portugal se situe <strong>${cityA.name}</strong> ?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.regionFr}</strong> — ${cityA.descFr}</div></details>`;
-            }
-            return `🎯 <strong>Quiz généré #${quizCounter} :</strong> Quelle ville se situe dans la région <strong>${cityA.regionFr}</strong> : <strong>${cityA.name}</strong> ou <strong>${cityB.name}</strong> ?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.name}</strong> se situe en <strong>${cityA.regionFr}</strong>.</div></details>`;
+            return currentLang === "en"
+                ? `🎯 <strong>Generated Quiz #${quizCounter}:</strong> Which region of Portugal is <strong>${cityA.name}</strong> in?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.regionEn}</strong> — ${cityA.descEn}</div></details>`
+                : `🎯 <strong>Quiz généré #${quizCounter} :</strong> Dans quelle région se situe <strong>${cityA.name}</strong> ?<br><br><details><summary style="cursor:pointer;color:#008053;font-weight:bold;">${t("seeAnswer")}</summary><div style="margin-top:6px;"><strong>${cityA.regionFr}</strong> — ${cityA.descFr}</div></details>`;
         }
 
         async function generateDynamicQuizHtml() {
@@ -2038,12 +1673,10 @@
             const places = [
                 { key: "lisbon", label: currentLang === "en" ? "Lisbon" : "Lisbonne", lat: 38.7223, lon: -9.1393 },
                 { key: "porto", label: "Porto", lat: 41.1579, lon: -8.6291 },
-                { key: "faro", label: "Faro (Algarve)", lat: 37.0194, lon: -7.9322 },
-                { key: "nazare", label: "Nazaré", lat: 39.6012, lon: -9.0706 },
-                { key: "fatima", label: "Fátima", lat: 39.6177, lon: -8.6512 }
+                { key: "faro", label: "Faro (Algarve)", lat: 37.0194, lon: -7.9322 }
             ];
             const found = places.filter(p => q.includes(p.key));
-            const list = found.length ? found : [places[0], places[1], places[2]];
+            const list = found.length ? found : places;
             const lines = [];
             for (const p of list) {
                 const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,wind_speed_10m`);
@@ -2055,7 +1688,7 @@
         }
 
         function personalPrefix() {
-            return activeUser ? `<strong>${activeUser.firstName}</strong>, ` : "";
+            return activeUser ? `<strong>${escapeHtml(activeUser.firstName)}</strong>, ` : "";
         }
 
         async function runAutonomousEngine(rawText) {
@@ -2066,18 +1699,6 @@
             }
             if (/\b(itineraire|itinerary|programme|circuit)\b/.test(q)) {
                 return { html: personalPrefix() + SIM_PLANS[currentLang][currentSimKey], meta: t("metaLocal") };
-            }
-            if (/\b(bonjour|salut|hello|coucou|ola|hi)\b/.test(q) && q.split(/\s+/).length <= 5) {
-                const devTag = isAdminUser(activeUser) ? " (le développeur de ce site)" : "";
-                return { html: activeUser ? `Olá ${activeUser.firstName}${devTag} ! 👋 ${t("greetingReply").replace("Olá ! 👋 ", "")}` : t("greetingReply"), meta: t("metaLocal") };
-            }
-            if (/\b(vol|flight|tap|flytap|paris|london|londres)\b/.test(q)) {
-                return {
-                    html: personalPrefix() + (currentLang === "en"
-                        ? "✈️ <strong>TAP Air Portugal:</strong> ~1,585 km from London. <a href='https://www.flytap.com' target='_blank' rel='noopener noreferrer' style='color:#008053;font-weight:bold;'>flytap.com</a>"
-                        : "✈️ <strong>TAP Air Portugal :</strong> ~1 454 km depuis Paris. <a href='https://www.flytap.com' target='_blank' rel='noopener noreferrer' style='color:#008053;font-weight:bold;'>flytap.com</a>"),
-                    meta: t("metaLocal")
-                };
             }
             return { html: personalPrefix() + t("fallbackHelp"), meta: t("metaLocal") };
         }
@@ -2134,22 +1755,6 @@
                 };
                 actions.appendChild(copyBtn);
 
-                const readBtn = document.createElement('button');
-                readBtn.type = 'button'; readBtn.className = 'msg-action-btn'; readBtn.textContent = t('readBtn');
-                readBtn.onclick = () => {
-                    if (!("speechSynthesis" in window)) return;
-                    if (window.speechSynthesis.speaking && readBtn.dataset.reading === "1") {
-                        window.speechSynthesis.cancel(); readBtn.dataset.reading = "0"; readBtn.textContent = t('readBtn'); return;
-                    }
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(contentDiv.innerText || "");
-                    utter.lang = currentLang === "en" ? "en-GB" : "fr-FR";
-                    readBtn.dataset.reading = "1"; readBtn.textContent = t('stopReadBtn');
-                    utter.onend = utter.onerror = () => { readBtn.dataset.reading = "0"; readBtn.textContent = t('readBtn'); };
-                    window.speechSynthesis.speak(utter);
-                };
-                actions.appendChild(readBtn);
-
                 footer.appendChild(actions);
                 msgDiv.appendChild(footer);
             }
@@ -2167,7 +1772,7 @@
             lastSentTime = now;
             if (text.length > 800) { appendMessage(t("tooLong"), "bot"); return; }
 
-            appendMessage(text.replace(/</g, "&lt;").replace(/>/g, "&gt;"), 'user');
+            appendMessage(escapeHtml(text), 'user');
             input.value = '';
             const typingDiv = appendMessage(t("typing"), "bot typing");
             const isQuizReq = /quiz/i.test(text);
