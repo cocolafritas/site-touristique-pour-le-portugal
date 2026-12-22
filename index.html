@@ -1203,7 +1203,7 @@
                 tapBtn: "✈️ Réserver votre vol avec TAP Air Portugal (flytap.com)",
                 reviewText: "« Un séjour inoubliable ! Nous avons pris un vol en amoureux avec TAP Air Portugal jusqu'à Lisbonne. Entre les balades en tramway, la gentillesse des habitants, les couchers de soleil sur l'Algarve et les Pastéis de Nata dégustés chaque matin, tout était parfait. Je recommande à 100 % ! »",
                 reviewAuthor: "— Camille M., partie en séjour à Lisbonne & Faro",
-                footerLine1: "Page promotionnelle dédiée au tourisme au Portugal.", footerLine2: "Cette page à été faite par Côme Le nail. <a href="mailto:lenailcome@gmail.com">Me contacter par mail</a>",
+                footerLine1: "Page promotionnelle dédiée au tourisme au Portugal.", footerLine2: "Cette page a été faite par Côme Le Nail. <a href='mailto:lenailcome@gmail.com'>Me contacter par mail</a>",
                 backToTop: "↑ Haut de page", launcherLabel: "Assistant IA Portugal",
                 aiSidebarTitle: "Page IA dediée au tourisme au Portugal", aiStatusText: "Pare-feu actif · Assistant hybride prêt",
                 clearChatTitle: "Effacer la conversation", exportChatTitle: "Télécharger la conversation (.txt)", scoreLabel: "🎯 Score :",
@@ -1266,7 +1266,7 @@
                 tapBtn: "✈️ Book your flight with TAP Air Portugal (flytap.com)",
                 reviewText: "“An unforgettable trip! We flew with TAP Air Portugal to Lisbon. Between tram rides, friendly locals, sunsets over the Algarve and warm Pastéis de Nata every morning, everything was great. 100% recommended!”",
                 reviewAuthor: "— Camille M., traveled to Lisbon & Faro",
-                footerLine1: "Promotional page dedicated to tourism in Portugal.", footerLine2: "This page was created by Côme Le nail. <a href="mailto:lenailcome@gmail.com">Contact me by email</a>",
+                footerLine1: "Promotional page dedicated to tourism in Portugal.", footerLine2: "This page was created by Côme Le Nail. <a href='mailto:lenailcome@gmail.com'>Contact me by email</a>",
                 backToTop: "↑ Top of page", launcherLabel: "Portugal AI Assistant",
                 aiSidebarTitle: "Portugal AI Studio · Contest", aiStatusText: "Firewall active · Hybrid assistant ready",
                 clearChatTitle: "Clear conversation", exportChatTitle: "Download conversation (.txt)", scoreLabel: "🎯 Score:",
@@ -1328,7 +1328,7 @@
                 tapBtn: "✈️ Reservar vuelo con TAP Air Portugal (flytap.com)",
                 reviewText: "«¡Un viaje inolvidable! Entre los tranvías de Lisboa, los atardeceres del Algarve y los Pastéis de Nata cada mañana, todo fue perfecto.»",
                 reviewAuthor: "— Camille M., viaje a Lisboa y Faro",
-                footerLine1: "Página promocional dedicada al turismo en Portugal.", footerLine2: "Creada por Côme Le nail. <a href="mailto:lenailcome@gmail.com">Contactar por correo</a>",
+                footerLine1: "Página promocional dedicada al turismo en Portugal.", footerLine2: "Creada por Côme Le Nail. <a href='mailto:lenailcome@gmail.com'>Contactar por correo</a>",
                 backToTop: "↑ Arriba", launcherLabel: "Asistente IA Portugal",
                 aiSidebarTitle: "Asistente IA de turismo en Portugal", aiStatusText: "Cortafuegos activo · Asistente listo",
                 clearChatTitle: "Borrar conversación", exportChatTitle: "Descargar conversación (.txt)", scoreLabel: "🎯 Puntos:",
@@ -1390,7 +1390,7 @@
                 tapBtn: "✈️ Prenota il volo con TAP Air Portugal (flytap.com)",
                 reviewText: "«Un soggiorno indimenticabile! Tra i tram di Lisbona, i tramonti sull'Algarve e i Pastéis de Nata ogni mattina, è stato tutto perfetto.»",
                 reviewAuthor: "— Camille M., viaggio a Lisbona e Faro",
-                footerLine1: "Pagina promozionale dedicata al turismo in Portogallo.", footerLine2: "Creata da Côme Le nail. <a href="mailto:lenailcome@gmail.com">Contattami via email</a>",
+                footerLine1: "Pagina promozionale dedicata al turismo in Portogallo.", footerLine2: "Creata da Côme Le Nail. <a href='mailto:lenailcome@gmail.com'>Contattami via email</a>",
                 backToTop: "↑ Torna su", launcherLabel: "Assistente IA Portogallo",
                 aiSidebarTitle: "Assistente IA turismo Portogallo", aiStatusText: "Firewall attivo · Assistente pronto",
                 clearChatTitle: "Cancella conversazione", exportChatTitle: "Scarica conversazione (.txt)", scoreLabel: "🎯 Punteggio:",
@@ -1431,8 +1431,7 @@
             msgs.forEach(m => {
                 const who = m.classList.contains("user") ? "VOUS" : "ASSISTANT IA";
                 const text = (m.innerText || "").trim();
-                if (text) lines.push(`[${who}] ${text}
-`);
+                if (text) lines.push(`[${who}] ${text}\n`);
             });
             if (activeUser && (activeUser.favCities?.length || activeUser.favChats?.length)) {
                 lines.push("=== FAVORIS ===");
@@ -1441,8 +1440,7 @@
                     activeUser.favChats.forEach((c, i) => lines.push(`Favori IA ${i + 1} : ${c}`));
                 }
             }
-            const blob = new Blob([lines.join("
-")], { type: "text/plain;charset=utf-8" });
+            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
@@ -2252,8 +2250,7 @@
                 .replace(/&lt;\/details&gt;/gi, '</details>')
                 .replace(/&lt;summary&gt;/gi, '<summary style="cursor:pointer;color:#008053;font-weight:bold;">')
                 .replace(/&lt;\/summary&gt;/gi, '</summary>');
-            return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/^\s*[\*\-]\s+(.+)$/gm, "• $1").replace(/
-/g, "<br>");
+            return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/^\s*[\*\-]\s+(.+)$/gm, "• $1").replace(/\n/g, "<br>");
         }
 
         async function callGemini(prompt, apiKey) {
